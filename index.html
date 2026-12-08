@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#c9edcc" />
     <meta
       name="description"
-      content="Learn Hong Kong mahjong one slide at a time: chicken hands, points, and thoughtful play. A short illustrated guide."
+      content="Learn Hong Kong mahjong: chicken hands, points, and thoughtful decisions under uncertainty. Explore bias, risk, reward, and connections to Chinese philosophy."
     />
     <title>The Four Winds · Mahjong, one slide at a time</title>
     <link
@@ -776,6 +776,30 @@
         border-radius: 2px;
       }
 
+      .classical-quote {
+        margin: 18px 0;
+        min-height: 99px;
+        color: var(--green);
+        font-family: "Songti TC", "PingFang TC", serif;
+        font-size: clamp(28px, 2.4vw, 34px);
+        line-height: 1.45;
+      }
+      .wisdom-source {
+        display: inline-block;
+        margin-top: 14px;
+        font-size: 16px;
+      }
+      .wisdom-application {
+        margin-top: 20px;
+      }
+      @media (max-width: 850px) {
+        .wisdom-cards {
+          grid-template-columns: 1fr;
+        }
+        .classical-quote {
+          min-height: 0;
+        }
+      }
       @media (max-width: 850px) {
         .split {
           gap: 25px;
@@ -1029,11 +1053,11 @@
           <div>
             <span class="pill">Hong Kong mahjong · 香港麻將</span>
             <h1 id="slide-title" tabindex="-1">
-              A little luck.<br /><em>A thoughtful move.</em>
+              Read the table.<br /><em>Make your move.</em>
             </h1>
             <p class="lead">
-              Learn the game. Find your rhythm.<br />Take a little wisdom off
-              the table.
+              A game of uncertainty, bias, risk, and reward.<br />
+              Practice how you decide.
             </p>
             <p class="note">Chicken hands → points → lessons for life.</p>
             <div class="hero-action" id="start-control" hidden>
@@ -2017,14 +2041,15 @@
           <div class="split">
             <div>
               <p>
-                The walls hide what comes next. Each draw reveals a little more.
+                The walls hide future draws. Discards and exposed sets give you
+                evidence; your first impression is still a hypothesis.
               </p>
               <p class="quote">
-                You can take a thoughtful step without knowing the whole path.
+                You can make a sound decision without knowing the outcome.
               </p>
               <p class="note">
-                The life parallels in these slides are modern reflections, not
-                traditional proverbs.
+                Overconfidence check: what have you actually seen, and what are
+                you only assuming?
               </p>
             </div>
             <div class="wall-art" aria-hidden="true"><span>?</span></div>
@@ -2052,6 +2077,10 @@
               <p class="quote">
                 An opportunity can be right for one season of life, and wrong
                 for another.
+              </p>
+              <p class="note">
+                Anchoring check: does your plan fit the table now, or the hand
+                you first hoped for?
               </p>
             </div>
             <div class="card">
@@ -2145,8 +2174,90 @@
                 Something can have value and still not fit the life you’re
                 building.
               </p>
+              <p class="note">
+                Sunk-cost check: keep a tile because it still helps, not just
+                because you have held it for a long time.
+              </p>
             </div>
           </div>
+        </div>
+      </section>
+      <section
+        class="slide"
+        id="old-wisdom"
+        data-slide
+        data-title="Old wisdom. Questions for the table."
+        aria-labelledby="title-old-wisdom"
+      >
+        <div class="slide-inner">
+          <div class="slide-heading">
+            <span class="kicker"
+              >Chinese philosophy · A connection to play</span
+            >
+            <h2 id="title-old-wisdom" tabindex="-1">
+              Old wisdom. Fresh questions.
+            </h2>
+          </div>
+          <div class="cards wisdom-cards">
+            <div class="card">
+              <h3>Admit the unknown.</h3>
+              <blockquote class="classical-quote" lang="zh-Hant">
+                知之為知之，<br />不知為不知。
+              </blockquote>
+              <p>Know what you know; admit what you do not.</p>
+              <a
+                class="wisdom-source"
+                href="https://ctext.org/analects/wei-zheng"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Confucius · Analects 2.17 ↗</a
+              >
+              <p class="wisdom-application">
+                <strong>At the table:</strong> separate visible tiles from
+                guesses about a hidden hand.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Change with the table.</h3>
+              <blockquote class="classical-quote" lang="zh-Hant">
+                兵無常勢，<br />水無常形。
+              </blockquote>
+              <p>Strategy has no fixed form; water has no fixed shape.</p>
+              <a
+                class="wisdom-source"
+                href="https://ctext.org/wiki.pl?chapter=251783&amp;if=en"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Sunzi · Art of War, chapter 6 ↗</a
+              >
+              <p class="wisdom-application">
+                <strong>At the table:</strong> revise your plan when new draws
+                and discards change the evidence.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Know when to stop.</h3>
+              <blockquote class="classical-quote" lang="zh-Hant">
+                知止不殆。
+              </blockquote>
+              <p>Knowing when to stop avoids danger.</p>
+              <a
+                class="wisdom-source"
+                href="https://ctext.org/dao-de-jing/zh"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Laozi · Dao De Jing, chapter 44 ↗</a
+              >
+              <p class="wisdom-application">
+                <strong>At the table:</strong> decide what you can afford to
+                risk before chasing a bigger hand.
+              </p>
+            </div>
+          </div>
+          <p class="note">
+            Plain-English renderings of classical passages. These texts predate
+            mahjong; the connections to play are modern applications.
+          </p>
         </div>
       </section>
       <section
@@ -2236,24 +2347,24 @@
         class="slide final"
         id="takeaway"
         data-slide
-        data-title="You choose the move. You don’t choose the draw."
+        data-title="Read. Decide. Reflect. Adapt."
         aria-labelledby="title-takeaway"
       >
         <div class="slide-inner">
           <div class="slide-heading">
             <span class="kicker">Take it into life</span>
             <h2 id="title-takeaway" tabindex="-1">
-              You choose the move.<br />You don’t choose the draw.
+              Read. Decide.<br />Reflect. Adapt.
             </h2>
           </div>
           <div class="tile-row" data-hand="b1,dr,we" aria-hidden="true"></div>
           <p class="quote">
-            Weigh the upside. Know what you can afford to lose. Leave room for
-            luck.
+            Weigh the upside and the downside. Question your assumptions. Revise
+            your plan as the table changes.
           </p>
           <p>
-            Start with chicken hands. Add points when you’re ready.<br />Find
-            three friends, and enjoy the table.
+            After a hand, ask: what did I know, what did I assume, and what will
+            I change next time?
           </p>
           <a class="button" href="#welcome">
             Start again <span aria-hidden="true">↺</span>
@@ -2319,8 +2430,9 @@
               </li>
             </ul>
             <p>
-              The life parallels are original modern interpretations, not
-              historical claims about the game’s purpose.
+              The life parallels and applications of classical philosophy are
+              modern interpretations. These passages are not mahjong rules or
+              claims about the game’s historical origins.
             </p>
           </details>
         </div>
@@ -2342,7 +2454,7 @@
             role="status"
             aria-live="polite"
             aria-atomic="true"
-            >1 / 15</span
+            >1 / 16</span
           ><span class="keyboard-tip">Use ← → to move</span>
         </div>
         <button type="button" class="button" id="next" aria-label="Next slide">
@@ -2351,7 +2463,7 @@
       </div>
       <progress
         id="slide-progress"
-        max="15"
+        max="16"
         value="1"
         aria-label="Slide progress"
       ></progress>
@@ -2677,19 +2789,22 @@
         );
         const responses = {
           push: [
-            "A · A good chance now.",
+            "A · Take a considered risk.",
             "Discard 5 characters. Keep your red-dragon and East waits for a 4-faan half flush. That discard could also let the opponent win.",
             "<strong>Work:</strong> a promising job may be worth taking before the perfect one appears. Choose an upside whose downside you can afford.",
+            "Outcome bias: a win does not prove the choice was sound; a loss does not prove it was wrong.",
           ],
           defend: [
             "B · Protect what matters.",
             "Discard East. Their recent East discard is a clue, not guaranteed safety. You give up your ready hand to reduce the suspected danger.",
             "<strong>Relationships:</strong> stepping back or setting a boundary can protect your wellbeing, even when it means giving up a possibility.",
+            "Loss-aversion check: is the downside too costly, or does any possible loss feel unacceptable?",
           ],
           aspire: [
             "C · A bigger dream, a longer road.",
-            "Start by discarding a red dragon. A pure bamboo full flush is worth 7 faan here, but you must replace all honours and 5 characters. You lose readiness and need several lucky draws.",
+            "Start by discarding a red dragon. A pure bamboo full flush is worth 7 faan here, but you must replace all honours and 5 characters. You lose readiness and need several useful draws.",
             "<strong>Growing up:</strong> ambition can mean passing up progress today for a bigger goal. Set a deadline and a backup plan; more potential does not guarantee a better outcome.",
+            "Sunk-cost check: judge the hand from here, not by how much you have already invested.",
           ],
         };
         document.querySelectorAll("[data-choice]").forEach((button) =>
@@ -2699,9 +2814,9 @@
               .forEach((other) =>
                 other.setAttribute("aria-pressed", String(other === button)),
               );
-            const [title, body, life] = responses[button.dataset.choice];
+            const [title, body, life, bias] = responses[button.dataset.choice];
             document.getElementById("scenario-result").innerHTML =
-              `<h3>${title}</h3><p>${body}</p><p>${life}</p>`;
+              `<h3>${title}</h3><p>${body}</p><p>${life}</p><p class="note">${bias}</p>`;
           }),
         );
         document.body.classList.add("deck");
