@@ -331,8 +331,70 @@
       .family-groups.two {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .family-panel p {
-        margin-top: 25px;
+      .family-panel > p {
+        margin-top: 22px;
+      }
+      .family-groups .tile-row {
+        gap: 12px;
+      }
+      .family-groups .tile {
+        --tw: clamp(62px, 5.4vw, 78px);
+        --th: calc(var(--tw) * 1.38);
+      }
+      .family-groups .tile .tiny-label {
+        font-size: 11px;
+      }
+      .family-groups .tile-caption {
+        margin-top: 22px;
+      }
+      .family-groups .tile-caption strong {
+        display: block;
+        margin-bottom: 5px;
+      }
+      .dragon-display .tile {
+        --tw: 92px;
+        --th: 127px;
+      }
+      .dragon-display {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .dragon-display > span {
+        font-size: 20px;
+      }
+      .wall-table {
+        display: block;
+        width: min(100%, 470px);
+        height: auto;
+        margin: auto;
+      }
+      .wall-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin-top: 16px;
+        font-size: 16px;
+      }
+      .wall-legend span::before {
+        content: "";
+        display: inline-block;
+        width: 13px;
+        height: 13px;
+        border: 1px solid var(--outline);
+        border-radius: 3px;
+        margin-right: 7px;
+        background: #a3d368;
+      }
+      .wall-legend .deal::before {
+        background: var(--yellow);
+      }
+      .wall-legend .back-end::before {
+        background: #bfdcea;
+      }
+      .wall-caption {
+        margin-top: 18px;
+        font-size: 18px;
       }
       .family-groups h3 {
         margin-bottom: 22px;
@@ -729,13 +791,11 @@
           grid-template-columns: 1fr;
         }
         .family-groups .card {
-          display: flex;
-          align-items: center;
-          gap: 22px;
+          display: block;
         }
         .family-groups h3 {
           font-size: 23px;
-          margin: 0;
+          margin: 0 0 22px;
           min-width: 135px;
         }
         .family-groups.two {
@@ -1160,7 +1220,19 @@
               tabindex="-1"
               data-family="honours"
             >
-              Honours
+              Winds
+            </button>
+            <button
+              type="button"
+              class="tab"
+              id="tab-dragons"
+              role="tab"
+              aria-controls="panel-dragons"
+              aria-selected="false"
+              tabindex="-1"
+              data-family="dragons"
+            >
+              Dragons
             </button>
             <button
               type="button"
@@ -1178,37 +1250,101 @@
           <div class="family-panel" id="panel-suits">
             <div class="family-groups">
               <div class="card">
-                <h3>Bamboo · 索</h3>
-                <div class="tile-row" data-hand="b1,b2,b3"></div>
+                <h3>Sticks · Bamboo · 索</h3>
+                <div class="tile-row" data-hand="b1,b5,b9"></div>
+                <p class="tile-caption">
+                  <strong>Strings of coins.</strong> The sticks recall coins
+                  threaded together. The 1 is usually a bird.
+                </p>
               </div>
               <div class="card">
                 <h3>Dots · 筒</h3>
-                <div class="tile-row" data-hand="d1,d2,d3"></div>
+                <div class="tile-row" data-hand="d1,d5,d9"></div>
+                <p class="tile-caption">
+                  <strong>Individual coins.</strong> The circles recall old
+                  Chinese cash coins, with a hole in the middle.
+                </p>
               </div>
               <div class="card">
                 <h3>Characters · 萬</h3>
-                <div class="tile-row" data-hand="c1,c2,c3"></div>
+                <div class="tile-row" data-hand="c1,c5,c9"></div>
+                <p class="tile-caption">
+                  <strong>Ten thousand.</strong> 萬 names a large unit of money.
+                  The character above it gives the number.
+                </p>
               </div>
             </div>
-            <p>
-              Each suit runs from <strong>1 to 9</strong>. There are four copies
-              of each tile.
+            <p class="note">
+              The suits trace back to money-suited Chinese cards. Each runs
+              <strong>1–9, with four copies</strong>. Shown: 1, 5, 9.
             </p>
           </div>
           <div class="family-panel" id="panel-honours">
             <div class="family-groups two">
               <div class="card">
-                <h3>Four winds</h3>
+                <h3>Four winds · 四風</h3>
                 <div class="tile-row" data-hand="we,ws,ww,wn"></div>
+                <p class="tile-caption">
+                  <strong>East · South · West · North</strong> The four
+                  directions give every player a place at the table.
+                </p>
               </div>
               <div class="card">
-                <h3>Three dragons</h3>
-                <div class="tile-row" data-hand="dr,dg,dw"></div>
+                <h3>Your place changes.</h3>
+                <p>
+                  A wind’s value depends on your seat and the round. A matching
+                  pung can score.
+                </p>
+                <p class="tile-caption">
+                  A reflection: context can change what matters.
+                </p>
               </div>
             </div>
             <p>
-              Honours make matching sets,
-              <strong>never number sequences</strong>. Four copies of each.
+              Winds and dragons are <strong>honours</strong>: matching sets,
+              never number sequences. Four copies of each.
+            </p>
+          </div>
+          <div class="family-panel" id="panel-dragons">
+            <div class="family-groups">
+              <div class="card">
+                <h3>Red dragon · 中</h3>
+                <div class="dragon-display">
+                  <div class="tile-row" data-hand="dr"></div>
+                  <span>Centre.<br />Hitting the mark.</span>
+                </div>
+                <p class="tile-caption">
+                  <strong>A reflection: focus.</strong> Decide what you are
+                  aiming for before chasing every possibility.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Green dragon · 發</h3>
+                <div class="dragon-display">
+                  <div class="tile-row" data-hand="dg"></div>
+                  <span>Prosperity.<br />As in 發財.</span>
+                </div>
+                <p class="tile-caption">
+                  <strong>A reflection: growth.</strong> Build toward abundance,
+                  without letting the prize decide every move.
+                </p>
+              </div>
+              <div class="card">
+                <h3>White dragon · 白板</h3>
+                <div class="dragon-display">
+                  <div class="tile-row" data-hand="dw"></div>
+                  <span>A white board.<br />Blank or framed.</span>
+                </div>
+                <p class="tile-caption">
+                  <strong>A reflection: a fresh start.</strong> Leave room to
+                  let go and begin again.
+                </p>
+              </div>
+            </div>
+            <p class="note">
+              Dragon stories vary; these reflections are interpretations. In our
+              scoring, <strong>any dragon pung or kong earns 1 faan</strong>. A
+              single dragon or pair does not.
             </p>
           </div>
           <div class="family-panel" id="panel-flowers">
@@ -1343,55 +1479,235 @@
               <span class="pill">Example: East rolls 3 + 4 = 7</span>
               <ol class="rules-list wall-break-steps">
                 <li>
-                  <strong>Choose the wall.</strong> Count players
-                  counterclockwise, with East as 1. Seven lands on West.
+                  <strong>Build four equal walls.</strong> Each has 18 stacks of
+                  two tiles when using flowers.
                 </li>
                 <li>
-                  <strong>Count seven stacks</strong> from
-                  <strong>West’s right</strong>. Each stack is two tiles.
+                  <strong>Choose a starting point.</strong> Count seats
+                  counterclockwise from East = 1. Seven selects West. Count
+                  seven stacks from <strong>West’s right</strong>; break after
+                  7.
                 </li>
                 <li>
-                  <strong>Break after stack 7.</strong> East takes the next two
-                  stacks: four tiles. Continue dealing in turn order.
+                  <strong>Share in turn.</strong> East takes four tiles, then
+                  South, West, North. Repeat until everyone has 12, then finish:
+                  East 14, others 13.
                 </li>
               </ol>
             </div>
             <div class="card">
-              <h3>West’s wall, from West’s seat</h3>
-              <div
-                class="wall-break-diagram"
+              <svg
+                class="wall-table"
+                viewBox="0 0 480 440"
                 role="img"
-                aria-label="Right end of West’s wall. Count stacks from right to left, 1 through 7. The break is between stacks 7 and 8. East takes stacks 8 and 9, shown in yellow."
+                aria-labelledby="wall-table-title wall-table-desc"
               >
-                <span class="wall-stack deal-stack" aria-hidden="true"
-                  ><b>9</b></span
+                <title id="wall-table-title">
+                  Four walls, one shared supply
+                </title>
+                <desc id="wall-table-desc">
+                  View from above, with East below, South right, West above and
+                  North left. Each wall has 18 stacks, two tiles high. The top
+                  West wall breaks after its seventh stack counted from West’s
+                  right, which is the left side of this diagram. Yellow marks
+                  East’s first four tiles; blue marks the back end. Turns run
+                  counterclockwise, tiles are drawn clockwise.
+                </desc>
+                <defs>
+                  <pattern
+                    id="wall-stacks"
+                    width="15"
+                    height="36"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <rect
+                      x="1"
+                      y="1"
+                      width="13"
+                      height="15"
+                      rx="2"
+                      fill="#a3d368"
+                      stroke="#30412a"
+                    />
+                    <rect
+                      x="1"
+                      y="19"
+                      width="13"
+                      height="15"
+                      rx="2"
+                      fill="#a3d368"
+                      stroke="#30412a"
+                    />
+                  </pattern>
+                  <marker
+                    id="wall-arrow"
+                    markerWidth="7"
+                    markerHeight="7"
+                    refX="5"
+                    refY="3.5"
+                    orient="auto"
+                  >
+                    <path
+                      d="M0 0 6 3.5 0 7"
+                      fill="none"
+                      stroke="#2c6033"
+                      stroke-width="1.5"
+                    />
+                  </marker>
+                </defs>
+                <rect
+                  x="77"
+                  y="57"
+                  width="326"
+                  height="326"
+                  rx="24"
+                  fill="#e3f2cf"
+                />
+                <g fill="url(#wall-stacks)" stroke="#30412a" stroke-width="1">
+                  <rect
+                    x="0"
+                    y="0"
+                    width="270"
+                    height="36"
+                    rx="3"
+                    transform="translate(105 70)"
+                  />
+                  <rect
+                    x="0"
+                    y="0"
+                    width="270"
+                    height="36"
+                    rx="3"
+                    transform="translate(385 85) rotate(90)"
+                  />
+                  <rect
+                    x="0"
+                    y="0"
+                    width="270"
+                    height="36"
+                    rx="3"
+                    transform="translate(375 370) rotate(180)"
+                  />
+                  <rect
+                    x="0"
+                    y="0"
+                    width="270"
+                    height="36"
+                    rx="3"
+                    transform="translate(95 355) rotate(-90)"
+                  />
+                </g>
+                <g fill="#bfdcea" stroke="#30412a">
+                  <rect x="196" y="71" width="13" height="15" rx="2" />
+                  <rect x="196" y="89" width="13" height="15" rx="2" />
+                </g>
+                <g fill="#fff0ad" stroke="#30412a">
+                  <rect x="211" y="71" width="13" height="15" rx="2" />
+                  <rect x="211" y="89" width="13" height="15" rx="2" />
+                  <rect x="226" y="71" width="13" height="15" rx="2" />
+                  <rect x="226" y="89" width="13" height="15" rx="2" />
+                </g>
+                <path d="M209 62v52" stroke="#fffef2" stroke-width="6" />
+                <path
+                  d="M209 59v58"
+                  stroke="#9a4d24"
+                  stroke-width="2"
+                  stroke-dasharray="4 3"
+                />
+                <g
+                  fill="#283b25"
+                  text-anchor="middle"
+                  font-family="Trebuchet MS, sans-serif"
+                  font-weight="700"
                 >
-                <span class="wall-stack deal-stack" aria-hidden="true"
-                  ><b>8</b></span
-                >
-                <span class="break-gap" aria-hidden="true"></span>
-                <span class="wall-stack" aria-hidden="true"><b>7</b></span>
-                <span class="wall-stack" aria-hidden="true"><b>6</b></span>
-                <span class="wall-stack" aria-hidden="true"><b>5</b></span>
-                <span class="wall-stack" aria-hidden="true"><b>4</b></span>
-                <span class="wall-stack" aria-hidden="true"><b>3</b></span>
-                <span class="wall-stack" aria-hidden="true"><b>2</b></span>
-                <span class="wall-stack" aria-hidden="true"><b>1</b></span>
+                  <text x="240" y="31" font-size="22">West 西 · 3</text>
+                  <text x="440" y="216" font-size="21">South</text>
+                  <text x="440" y="243" font-size="21">南 · 2</text>
+                  <text x="42" y="216" font-size="21">North</text>
+                  <text x="42" y="243" font-size="21">北 · 4</text>
+                  <text x="240" y="418" font-size="22">East 東 · 1</text>
+                  <text x="240" y="193" font-size="23">Turns ↺</text>
+                  <text x="240" y="225" font-size="19">East → South</text>
+                  <text x="240" y="252" font-size="19">→ West → North</text>
+                  <text x="240" y="286" font-size="17" fill="#465d47">
+                    Draw around the wall ↻
+                  </text>
+                  <text x="113" y="58" font-size="14">1</text>
+                  <text x="202" y="58" font-size="14">7</text>
+                  <text x="224" y="136" font-size="15">Start here →</text>
+                </g>
+                <path
+                  d="M279 121 Q353 121 353 159"
+                  fill="none"
+                  stroke="#2c6033"
+                  stroke-width="2"
+                  marker-end="url(#wall-arrow)"
+                />
+              </svg>
+              <div class="wall-legend">
+                <span>Normal draws</span><span class="deal">First four</span
+                ><span class="back-end">Back end</span>
               </div>
-              <p class="note">
-                ← Count from the right end.<br />Shown: the rightmost nine
-                stacks.
+              <p class="wall-caption">
+                When one side runs out, continue into the next wall. The four
+                walls form one supply.
               </p>
-              <div class="callout" style="margin-top: 22px">
-                Yellow = East’s first four tiles.<br />The gap between 7 and 8
-                is the break.
-              </div>
             </div>
           </div>
-          <p class="note">
-            One common two-dice method. Some tables use three dice or a second
-            throw; agree before playing.
-          </p>
+          <details>
+            <summary>The last tiles, colours, and counting the break</summary>
+            <p>
+              The colours here are teaching guides, not special tile types. Real
+              tile backs usually match so you cannot identify a hidden tile.
+            </p>
+            <p>
+              Flowers and kongs take replacement tiles from the back end, moving
+              inward as tiles are used. Discards stay face up; they never
+              recycle into the wall. When a hand ends, shuffle all the tiles and
+              rebuild.
+            </p>
+            <p>
+              Close-up from West’s seat: count right to left. East takes stacks
+              8 and 9.
+            </p>
+            <div
+              class="wall-break-diagram"
+              role="img"
+              aria-label="Right end of West’s wall. Count stacks from right to left, 1 through 7. The break is between stacks 7 and 8. East takes stacks 8 and 9, shown in yellow."
+            >
+              <span class="wall-stack deal-stack" aria-hidden="true"
+                ><b>9</b></span
+              >
+              <span class="wall-stack deal-stack" aria-hidden="true"
+                ><b>8</b></span
+              >
+              <span class="break-gap" aria-hidden="true"></span>
+              <span class="wall-stack" aria-hidden="true"><b>7</b></span>
+              <span class="wall-stack" aria-hidden="true"><b>6</b></span>
+              <span class="wall-stack" aria-hidden="true"><b>5</b></span>
+              <span class="wall-stack" aria-hidden="true"><b>4</b></span>
+              <span class="wall-stack" aria-hidden="true"><b>3</b></span>
+              <span class="wall-stack" aria-hidden="true"><b>2</b></span>
+              <span class="wall-stack" aria-hidden="true"><b>1</b></span>
+            </div>
+            <p>
+              After three rounds of four-tile deals, finish with single tiles:
+              East takes two, the others one each, using your table’s dealing
+              method. East starts play by discarding.
+            </p>
+            <p>
+              Turn order is counterclockwise; drawing around the walls is
+              clockwise. Seat numbers show turn order, not compass positions on
+              a map. After a non-dealer wins, dealer duty normally passes to the
+              next player; a dealer win normally keeps East. Agree on draw
+              rules.
+            </p>
+            <p>
+              One common two-dice method. Some tables use three dice or a second
+              throw. Without flowers, build 17 stacks per wall. Agree on when to
+              stop drawing.
+            </p>
+          </details>
         </div>
       </section>
       <section
@@ -1611,6 +1927,9 @@
               </div>
               <div class="score-line">
                 <span>Half flush</span><strong>3</strong>
+              </div>
+              <div class="score-line">
+                <span>Full flush (one suit, no honours)</span><strong>7</strong>
               </div>
             </div>
           </div>
@@ -1887,10 +2206,10 @@
                 ><button
                   type="button"
                   class="choice"
-                  data-choice="read"
+                  data-choice="aspire"
                   aria-pressed="false"
                 >
-                  C · Read the table first
+                  C · Chase a full flush
                 </button>
               </div>
               <div
@@ -1901,11 +2220,16 @@
               >
                 <h3>What would you choose?</h3>
                 <p>
-                  Tap a move to explore the tradeoff and its parallel in life.
+                  Take the chance, protect yourself, or hold out for more? Tap a
+                  move to see its cost and a life parallel.
                 </p>
               </div>
             </div>
           </div>
+          <p class="note">
+            A bigger reward can cost time. Caution can cost opportunity. Choose
+            for your resources, your priorities, and the tiles still available.
+          </p>
         </div>
       </section>
       <section
@@ -1965,6 +2289,24 @@
                   rel="noopener noreferrer"
                   >Scoring reference</a
                 >
+              </li>
+              <li>
+                <a
+                  href="https://uspml.com/documents/japanese_mahjong_guide_v103.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Barticle’s mahjong glossary</a
+                >
+                · Money-suit origins (rules in this guide are Japanese)
+              </li>
+              <li>
+                <a
+                  href="https://southerlymahjong.com.au/pages/mahjong-tiles-explained"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Tile names and markings</a
+                >
+                · Dragon meanings and design variations
               </li>
               <li>
                 <a
@@ -2335,19 +2677,19 @@
         );
         const responses = {
           push: [
-            "Keep the chance.",
-            "Discarding 5 characters keeps your red-dragon and East waits. It could also help an opponent win.",
-            "<strong>In life:</strong> take the promising job when the upside matters and you can afford the downside.",
+            "A · A good chance now.",
+            "Discard 5 characters. Keep your red-dragon and East waits for a 4-faan half flush. That discard could also let the opponent win.",
+            "<strong>Work:</strong> a promising job may be worth taking before the perfect one appears. Choose an upside whose downside you can afford.",
           ],
           defend: [
-            "Give something up to protect yourself.",
-            "East may be less risky because the opponent just discarded it, but it is not guaranteed safe. You give up your ready hand.",
-            "<strong>In life:</strong> keeping a financial cushion preserves choices, at the cost of an opportunity.",
+            "B · Protect what matters.",
+            "Discard East. Their recent East discard is a clue, not guaranteed safety. You give up your ready hand to reduce the suspected danger.",
+            "<strong>Relationships:</strong> stepping back or setting a boundary can protect your wellbeing, even when it means giving up a possibility.",
           ],
-          read: [
-            "Make the next choice better informed.",
-            "Count visible red dragons and Easts. Check discards and exposed sets, then choose a discard. You still cannot see hidden hands.",
-            "<strong>In life:</strong> research can change your decision. It cannot remove all uncertainty.",
+          aspire: [
+            "C · A bigger dream, a longer road.",
+            "Start by discarding a red dragon. A pure bamboo full flush is worth 7 faan here, but you must replace all honours and 5 characters. You lose readiness and need several lucky draws.",
+            "<strong>Growing up:</strong> ambition can mean passing up progress today for a bigger goal. Set a deadline and a backup plan; more potential does not guarantee a better outcome.",
           ],
         };
         document.querySelectorAll("[data-choice]").forEach((button) =>
