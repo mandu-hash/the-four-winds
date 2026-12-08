@@ -2066,6 +2066,89 @@
       </section>
       <section
         class="slide"
+        id="your-move"
+        data-slide
+        data-title="Keep the chance, or protect the downside?"
+        aria-labelledby="title-your-move"
+      >
+        <div class="slide-inner">
+          <div class="slide-heading">
+            <span class="kicker">Your move · Risk and reward</span>
+            <h2 id="title-your-move" tabindex="-1">
+              Keep the chance, or protect the downside?
+            </h2>
+          </div>
+          <div class="scenario">
+            <div class="card">
+              <span class="kicker">East round · Your seat is South</span>
+              <p>
+                You draw <strong>5 characters</strong>. Discard it to stay one
+                tile from a half flush. Your winning tiles are a red dragon or
+                East.
+              </p>
+              <div
+                class="hand"
+                style="margin-top: 24px"
+                aria-label="Your hand after drawing: bamboo 1 through 9, two red dragons, two Easts, and 5 characters"
+              >
+                <div class="tile-row" data-hand="b1,b2,b3"></div>
+                <div class="tile-row" data-hand="b4,b5,b6"></div>
+                <div class="tile-row" data-hand="b7,b8,b9"></div>
+                <div class="tile-row" data-hand="dr,dr,we,we"></div>
+                <div class="tile-row drawn" data-hand="c5"></div>
+              </div>
+              <p class="note">
+                An opponent has two exposed character sets and just discarded
+                East. Clues, not certainty.
+              </p>
+            </div>
+            <div>
+              <div class="choices" role="group" aria-label="Choose a strategy">
+                <button
+                  type="button"
+                  class="choice"
+                  data-choice="push"
+                  aria-pressed="false"
+                >
+                  A · Discard 5 characters</button
+                ><button
+                  type="button"
+                  class="choice"
+                  data-choice="defend"
+                  aria-pressed="false"
+                >
+                  B · Discard East</button
+                ><button
+                  type="button"
+                  class="choice"
+                  data-choice="aspire"
+                  aria-pressed="false"
+                >
+                  C · Chase a full flush
+                </button>
+              </div>
+              <div
+                class="result"
+                id="scenario-result"
+                role="status"
+                aria-atomic="true"
+              >
+                <h3>What would you choose?</h3>
+                <p>
+                  Take the chance, protect yourself, or hold out for more? Tap a
+                  move to see its cost and a life parallel.
+                </p>
+              </div>
+            </div>
+          </div>
+          <p class="note">
+            A bigger reward can cost time. Caution can cost opportunity. Choose
+            for your resources, your priorities, and the tiles still available.
+          </p>
+        </div>
+      </section>
+      <section
+        class="slide"
         id="philosophy"
         data-slide
         data-title="Nobody sees the whole picture."
@@ -2369,89 +2452,6 @@
           <p class="note">
             Classical passage, in plain English. This text predates mahjong; the
             connection to play is a modern interpretation.
-          </p>
-        </div>
-      </section>
-      <section
-        class="slide"
-        id="your-move"
-        data-slide
-        data-title="Keep the chance, or protect the downside?"
-        aria-labelledby="title-your-move"
-      >
-        <div class="slide-inner">
-          <div class="slide-heading">
-            <span class="kicker">Your move · Risk and reward</span>
-            <h2 id="title-your-move" tabindex="-1">
-              Keep the chance, or protect the downside?
-            </h2>
-          </div>
-          <div class="scenario">
-            <div class="card">
-              <span class="kicker">East round · Your seat is South</span>
-              <p>
-                You draw <strong>5 characters</strong>. Discard it to stay one
-                tile from a half flush. Your winning tiles are a red dragon or
-                East.
-              </p>
-              <div
-                class="hand"
-                style="margin-top: 24px"
-                aria-label="Your hand after drawing: bamboo 1 through 9, two red dragons, two Easts, and 5 characters"
-              >
-                <div class="tile-row" data-hand="b1,b2,b3"></div>
-                <div class="tile-row" data-hand="b4,b5,b6"></div>
-                <div class="tile-row" data-hand="b7,b8,b9"></div>
-                <div class="tile-row" data-hand="dr,dr,we,we"></div>
-                <div class="tile-row drawn" data-hand="c5"></div>
-              </div>
-              <p class="note">
-                An opponent has two exposed character sets and just discarded
-                East. Clues, not certainty.
-              </p>
-            </div>
-            <div>
-              <div class="choices" role="group" aria-label="Choose a strategy">
-                <button
-                  type="button"
-                  class="choice"
-                  data-choice="push"
-                  aria-pressed="false"
-                >
-                  A · Discard 5 characters</button
-                ><button
-                  type="button"
-                  class="choice"
-                  data-choice="defend"
-                  aria-pressed="false"
-                >
-                  B · Discard East</button
-                ><button
-                  type="button"
-                  class="choice"
-                  data-choice="aspire"
-                  aria-pressed="false"
-                >
-                  C · Chase a full flush
-                </button>
-              </div>
-              <div
-                class="result"
-                id="scenario-result"
-                role="status"
-                aria-atomic="true"
-              >
-                <h3>What would you choose?</h3>
-                <p>
-                  Take the chance, protect yourself, or hold out for more? Tap a
-                  move to see its cost and a life parallel.
-                </p>
-              </div>
-            </div>
-          </div>
-          <p class="note">
-            A bigger reward can cost time. Caution can cost opportunity. Choose
-            for your resources, your priorities, and the tiles still available.
           </p>
         </div>
       </section>
