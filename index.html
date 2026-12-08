@@ -424,6 +424,51 @@
         font-size: 72px;
         color: var(--green);
       }
+      .wall-break-steps li + li {
+        margin-top: 8px;
+      }
+      .wall-break-diagram {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) 18px repeat(
+            7,
+            minmax(0, 1fr)
+          );
+        gap: 5px;
+        margin: 28px 0 18px;
+        align-items: center;
+      }
+      .wall-stack {
+        display: grid;
+        gap: 4px;
+        text-align: center;
+        font-size: 16px;
+      }
+      .wall-stack::before,
+      .wall-stack::after {
+        content: "";
+        height: 25px;
+        border: 2px solid var(--outline);
+        border-radius: 4px;
+        background: #a3d368;
+      }
+      .wall-stack::before {
+        grid-row: 1;
+      }
+      .wall-stack::after {
+        grid-row: 2;
+      }
+      .wall-stack b {
+        grid-row: 3;
+      }
+      .wall-stack.deal-stack::before,
+      .wall-stack.deal-stack::after {
+        background: var(--yellow);
+      }
+      .break-gap {
+        height: 72px;
+        border-left: 3px dashed var(--red);
+        justify-self: center;
+      }
       .wind-buttons {
         display: flex;
         flex-wrap: wrap;
@@ -1283,6 +1328,74 @@
       </section>
       <section
         class="slide"
+        id="breaking-the-wall"
+        data-slide
+        data-title="Break the wall."
+        aria-labelledby="title-breaking-the-wall"
+      >
+        <div class="slide-inner">
+          <div class="slide-heading">
+            <span class="kicker">Part one · Opening the wall</span>
+            <h2 id="title-breaking-the-wall" tabindex="-1">Break the wall.</h2>
+          </div>
+          <div class="split">
+            <div>
+              <span class="pill">Example: East rolls 3 + 4 = 7</span>
+              <ol class="rules-list wall-break-steps">
+                <li>
+                  <strong>Choose the wall.</strong> Count players
+                  counterclockwise, with East as 1. Seven lands on West.
+                </li>
+                <li>
+                  <strong>Count seven stacks</strong> from
+                  <strong>West’s right</strong>. Each stack is two tiles.
+                </li>
+                <li>
+                  <strong>Break after stack 7.</strong> East takes the next two
+                  stacks: four tiles. Continue dealing in turn order.
+                </li>
+              </ol>
+            </div>
+            <div class="card">
+              <h3>West’s wall, from West’s seat</h3>
+              <div
+                class="wall-break-diagram"
+                role="img"
+                aria-label="Right end of West’s wall. Count stacks from right to left, 1 through 7. The break is between stacks 7 and 8. East takes stacks 8 and 9, shown in yellow."
+              >
+                <span class="wall-stack deal-stack" aria-hidden="true"
+                  ><b>9</b></span
+                >
+                <span class="wall-stack deal-stack" aria-hidden="true"
+                  ><b>8</b></span
+                >
+                <span class="break-gap" aria-hidden="true"></span>
+                <span class="wall-stack" aria-hidden="true"><b>7</b></span>
+                <span class="wall-stack" aria-hidden="true"><b>6</b></span>
+                <span class="wall-stack" aria-hidden="true"><b>5</b></span>
+                <span class="wall-stack" aria-hidden="true"><b>4</b></span>
+                <span class="wall-stack" aria-hidden="true"><b>3</b></span>
+                <span class="wall-stack" aria-hidden="true"><b>2</b></span>
+                <span class="wall-stack" aria-hidden="true"><b>1</b></span>
+              </div>
+              <p class="note">
+                ← Count from the right end.<br />Shown: the rightmost nine
+                stacks.
+              </p>
+              <div class="callout" style="margin-top: 22px">
+                Yellow = East’s first four tiles.<br />The gap between 7 and 8
+                is the break.
+              </div>
+            </div>
+          </div>
+          <p class="note">
+            One common two-dice method. Some tables use three dice or a second
+            throw; agree before playing.
+          </p>
+        </div>
+      </section>
+      <section
+        class="slide"
         id="your-turn"
         data-slide
         data-title="Draw one. Let one go."
@@ -1737,6 +1850,14 @@
             <ul>
               <li>
                 <a
+                  href="https://www.mahjongmultiplayer.app/learn/hong-kong/setup-and-dealing/rolling-dice-opening-wall"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Opening the wall: two-dice example</a
+                >
+              </li>
+              <li>
+                <a
                   href="https://www.mahjonggame.hk/learn/hk-mahjong/rules"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1785,7 +1906,7 @@
             role="status"
             aria-live="polite"
             aria-atomic="true"
-            >1 / 13</span
+            >1 / 14</span
           ><span class="keyboard-tip">Use ← → to move</span>
         </div>
         <button type="button" class="button" id="next" aria-label="Next slide">
@@ -1794,7 +1915,7 @@
       </div>
       <progress
         id="slide-progress"
-        max="13"
+        max="14"
         value="1"
         aria-label="Slide progress"
       ></progress>
