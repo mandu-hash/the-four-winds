@@ -4,70 +4,69 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#c9edcc" />
+    <meta
+      name="description"
+      content="Learn Hong Kong mahjong one slide at a time: chicken hands, points, and thoughtful play. A short illustrated guide."
+    />
+    <title>The Four Winds · Mahjong, one slide at a time</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%23c4ed7a'/%3E%3Ctext x='20' y='29' text-anchor='middle' font-size='28' fill='%2330412a'%3E東%3C/text%3E%3C/svg%3E"
     />
-    <meta
-      name="description"
-      content="Take a seat at the mahjong table. An illustrated, interactive beginner’s guide to Hong Kong mahjong, thoughtful play, and the lessons we carry into life."
-    />
-    <title>The Four Winds · A guide to Hong Kong mahjong</title>
     <style>
       :root {
         --paper: #c9edcc;
         --surface: #fffef2;
         --ink: #283b25;
         --green: #2c6033;
-        --deep: #224b2c;
         --muted: #465d47;
-        --line: #98bc91;
         --red: #9a4d24;
-        --light: #e0f2ca;
         --lime: #c4ed7a;
         --yellow: #fff0ad;
         --outline: #30412a;
-        --serif: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
-        --sans: "Avenir Next", "Trebuchet MS", -apple-system, sans-serif;
+        --sans: "Avenir Next", "Trebuchet MS", sans-serif;
+        --round: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
       }
       * {
         box-sizing: border-box;
       }
-      html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 100px;
+      [hidden] {
+        display: none !important;
       }
       body {
         margin: 0;
         background: var(--paper);
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='94' height='94' viewBox='0 0 94 94'%3E%3Cpath d='m20 13 2.6 5.6 6.2.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1-4.5-4.2 6.2-.8Zm45 47 2.2 4.6 5.1.7-3.7 3.5.9 5-4.5-2.5-4.5 2.5.9-5-3.7-3.5 5.1-.7Z' fill='none' stroke='%23fffef2' stroke-opacity='.5' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E");
         color: var(--ink);
-        font-family: var(--sans);
-        font-size: 15px;
-        line-height: 1.65;
-        -webkit-font-smoothing: antialiased;
+        font: clamp(20px, 1.8vw, 25px) / 1.55 var(--sans);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='94' height='94'%3E%3Cpath d='m20 13 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z' fill='none' stroke='%23fffef2' stroke-opacity='.55' stroke-width='2'/%3E%3C/svg%3E");
+      }
+      body.deck {
+        height: 100dvh;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        overflow: hidden;
       }
       button,
-      a {
-        -webkit-tap-highlight-color: transparent;
-      }
-      button {
+      select {
         font: inherit;
+        color: inherit;
       }
       button,
-      a {
-        touch-action: manipulation;
-      }
-      button {
+      select,
+      summary {
         cursor: pointer;
       }
+      button,
+      a,
+      select,
+      summary {
+        touch-action: manipulation;
+      }
       a {
-        color: inherit;
+        color: var(--green);
         text-underline-offset: 4px;
       }
-      button:focus-visible,
-      a:focus-visible,
-      summary:focus-visible {
+      :focus-visible {
         outline: 3px solid var(--red);
         outline-offset: 5px;
       }
@@ -81,371 +80,513 @@
         margin: 0;
       }
       h1,
-      h2,
-      h3 {
-        font-weight: 700;
-      }
-      h1,
       h2 {
-        font-family: var(--serif);
-        letter-spacing: -2px;
-        line-height: 1.08;
-      }
-      h2 {
-        font-size: clamp(36px, 4.2vw, 56px);
+        font-family: var(--round);
+        font-size: clamp(42px, 5vw, 70px);
+        line-height: 1.1;
+        letter-spacing: -1.8px;
       }
       h3 {
-        font-size: 22px;
-        line-height: 1.3;
-        font-family: var(--serif);
-        letter-spacing: -0.4px;
+        font-family: var(--round);
+        font-size: clamp(23px, 2.2vw, 29px);
+        line-height: 1.25;
       }
       p {
         color: var(--muted);
+        max-width: 58ch;
       }
-      button {
-        color: inherit;
+      strong {
+        color: var(--ink);
       }
-      .wrap {
-        width: min(1160px, calc(100% - 96px));
+      em {
+        font-style: normal;
+        color: var(--green);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 16px max(24px, calc((100vw - 1200px) / 2));
+        border-bottom: 2px solid var(--outline);
+        background: var(--paper);
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        text-decoration: none;
+        color: var(--ink);
+        font: 700 21px var(--round);
+        white-space: nowrap;
+      }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 43px;
+        border: 2px solid var(--outline);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 3px 0 var(--outline);
+        font-size: 27px;
+      }
+      .jump {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 16px;
+      }
+      select {
+        max-width: 250px;
+        padding: 9px 34px 9px 12px;
+        border: 2px solid var(--outline);
+        border-radius: 10px;
+        background: var(--surface);
+        font-size: 16px;
+      }
+      main {
+        min-width: 0;
+      }
+      .deck main {
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+      }
+      .slide {
+        padding: 40px 28px 48px;
+        border-bottom: 2px solid var(--outline);
+      }
+      .deck .slide {
+        display: flex;
+        min-height: 100%;
+        align-items: center;
+        border-bottom: 0;
+      }
+      .slide-inner {
+        width: min(1160px, 100%);
         margin: auto;
       }
-      .eyebrow {
-        font-size: 10px;
-        font-weight: 650;
-        letter-spacing: 2.2px;
+      .slide-heading {
+        margin-bottom: 32px;
+      }
+      .slide-heading h2 {
+        max-width: 900px;
+      }
+      .kicker {
+        display: block;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 1.8px;
         text-transform: uppercase;
-        line-height: 1.6;
+        color: var(--green);
+        margin-bottom: 14px;
       }
-      .eyebrow.red {
-        color: var(--red);
+      .lead {
+        margin-top: 22px;
+        font-size: clamp(22px, 2.2vw, 30px);
       }
-      .serif {
-        font-family: var(--serif);
+      .split {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        align-items: center;
+        gap: 48px;
       }
-      .section {
-        padding: 88px 0;
+      .stack {
+        display: grid;
+        gap: 22px;
       }
-      .section-heading {
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+      .card {
+        min-width: 0;
+        padding: 25px;
+        background: var(--surface);
+        border: 2px solid var(--outline);
+        border-radius: 22px;
+        box-shadow: 5px 6px 0 #9cbe8e;
+      }
+      .card h3 {
+        margin-bottom: 14px;
+      }
+      .card p {
+        font-size: 20px;
+      }
+      .note {
+        font-size: 17px;
+        line-height: 1.5;
+        margin-top: 22px;
+      }
+      .callout {
+        padding: 18px 23px;
+        background: var(--yellow);
+        border: 2px solid var(--outline);
+        border-radius: 17px;
+        font-size: 20px;
+      }
+      .button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        min-height: 48px;
+        padding: 10px 22px;
+        border: 2px solid var(--outline);
+        border-radius: 13px;
+        background: var(--lime);
+        box-shadow: 0 4px 0 var(--outline);
+        text-decoration: none;
+        color: var(--ink);
+        font-size: 18px;
+        font-weight: 750;
+      }
+      .button:hover:not(:disabled) {
+        background: var(--yellow);
+      }
+      .button:disabled {
+        cursor: default;
+        opacity: 0.42;
+        box-shadow: none;
+      }
+      .button.secondary {
+        background: var(--surface);
+      }
+      .mascot-art {
+        width: min(100%, 400px);
+        height: auto;
+        display: block;
+        margin: auto;
+        filter: drop-shadow(0 10px 0 #8bb47b35);
+      }
+      .hero-action {
+        margin-top: 30px;
+      }
+      .pill {
+        display: inline-block;
+        background: var(--surface);
+        padding: 7px 13px;
+        border: 2px solid var(--outline);
+        border-radius: 100px;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 22px;
+      }
+      .tile-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 9px;
+      }
+      .hand {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 26px 20px;
+        align-items: start;
+      }
+      .meld {
+        display: grid;
+        gap: 13px;
+      }
+      .meld-label {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .hand .tile {
+        --tw: 48px;
+        --th: 68px;
+      }
+      .hand-card {
+        padding: 28px;
+      }
+      .hand-card .hand {
+        margin: 20px 0 12px;
+      }
+      .tabs {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+      .tab {
+        padding: 9px 18px;
+        background: var(--surface);
+        border: 2px solid var(--outline);
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: 700;
+        min-height: 48px;
+      }
+      .tab[aria-selected="true"] {
+        background: var(--lime);
+        box-shadow: 0 3px 0 var(--outline);
+      }
+      .family-groups {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+      .family-groups.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .family-panel p {
+        margin-top: 25px;
+      }
+      .family-groups h3 {
+        margin-bottom: 22px;
+      }
+      .number {
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        border: 2px solid var(--outline);
+        border-radius: 50%;
+        background: var(--lime);
+        font: 700 26px var(--round);
+        margin-bottom: 20px;
+      }
+      .turn-loop {
+        font-family: var(--round);
+        font-size: clamp(30px, 4vw, 50px);
+        text-align: center;
+        padding: 25px;
+      }
+      .turn-loop span {
+        color: var(--green);
+      }
+      .rules-list {
+        padding-left: 25px;
+        margin: 0;
+        display: grid;
+        gap: 14px;
+      }
+      .claim-card .tile-row {
+        margin: 22px 0;
+      }
+      .claim-card .tile {
+        --tw: 47px;
+        --th: 65px;
+      }
+      .score-list {
+        display: grid;
+        gap: 0;
+        font-size: 20px;
+      }
+      .score-line {
         display: flex;
         justify-content: space-between;
-        gap: 48px;
-        align-items: end;
-        margin-bottom: 38px;
+        gap: 22px;
+        padding: 13px 0;
+        border-bottom: 1px solid #b8cda4;
       }
-      .section-heading h2 {
-        margin-top: 13px;
+      .score-line:last-child {
+        border: 0;
       }
-      .section-heading > p {
-        max-width: 335px;
+      .score-total {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        font: 700 clamp(28px, 3.5vw, 45px) / 1.3 var(--round);
+        margin-top: 32px;
+      }
+      .score-total b {
+        background: var(--lime);
+        border: 2px solid var(--outline);
+        padding: 10px 20px;
+        border-radius: 14px;
+      }
+      .quote {
+        font-family: var(--round);
+        font-size: clamp(27px, 3vw, 42px);
+        line-height: 1.3;
+        color: var(--green);
+        max-width: 27ch;
+        margin-top: 26px;
+      }
+      .wall-art {
+        width: 260px;
+        height: 260px;
+        margin: 25px auto;
+        border: 30px dashed #30412a;
+        border-radius: 15px;
+        background: #b6dca6;
+        box-shadow: 0 10px 0 #87b16c;
+        display: grid;
+        place-items: center;
+        transform: rotate(-8deg);
+      }
+      .wall-art span {
+        font-size: 72px;
+        color: var(--green);
+      }
+      .wind-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .wind-button {
+        padding: 10px 18px;
+        border: 2px solid var(--outline);
+        border-radius: 12px;
+        background: var(--surface);
+        font-size: 20px;
+        min-height: 48px;
+      }
+      .wind-button[aria-pressed="true"] {
+        background: var(--lime);
+        box-shadow: 0 3px 0 var(--outline);
+      }
+      .result {
+        padding: 22px;
+        background: var(--yellow);
+        border: 2px solid var(--outline);
+        border-radius: 18px;
+        font-size: 20px;
+      }
+      .result h3 {
+        margin-bottom: 12px;
+      }
+      .result p + p {
+        margin-top: 14px;
+      }
+      .honours-art {
+        display: grid;
+        gap: 28px;
+        justify-content: center;
+      }
+      .scenario {
+        display: grid;
+        grid-template-columns: 1fr 1.05fr;
+        gap: 30px;
+        align-items: start;
+      }
+      .scenario .hand {
+        gap: 18px 12px;
+      }
+      .scenario .tile {
+        --tw: 38px;
+        --th: 54px;
+      }
+      .drawn .tile {
+        outline: 3px solid var(--red);
+        outline-offset: 4px;
+      }
+      .choices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .choice {
+        flex: 1;
+        padding: 12px 15px;
+        min-height: 54px;
+        font-size: 17px;
+        font-weight: 750;
+        border: 2px solid var(--outline);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+      .choice[aria-pressed="true"] {
+        background: var(--lime);
+        box-shadow: 0 3px 0 var(--outline);
+      }
+      .final {
+        text-align: center;
+      }
+      .final .tile-row {
+        justify-content: center;
+        margin-bottom: 25px;
+      }
+      .final p {
+        margin: 24px auto;
+      }
+      .final .quote {
+        max-width: 900px;
+        margin: 20px auto;
+      }
+      details {
+        margin-top: 24px;
+        font-size: 17px;
+        text-align: left;
+      }
+      summary {
+        font-weight: 700;
+        color: var(--green);
+        min-height: 44px;
+        padding: 8px 0;
+      }
+      details p,
+      details ul {
+        margin-top: 12px;
+      }
+      details li + li {
+        margin-top: 8px;
+      }
+      footer {
+        border-top: 2px solid var(--outline);
+        background: var(--paper);
+        padding: 15px max(24px, calc((100vw - 1200px) / 2));
+        padding-bottom: max(15px, env(safe-area-inset-bottom));
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+      }
+      .slide-count {
+        font-size: 17px;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+      }
+      .keyboard-tip {
+        display: block;
+        color: var(--muted);
         font-size: 14px;
+        margin-top: 2px;
       }
-      .arrow {
-        display: inline-block;
-        margin-left: 18px;
-        font-size: 18px;
+      progress {
+        display: block;
+        appearance: none;
+        width: 100%;
+        height: 6px;
+        border: 0;
+        margin: 14px 0 0;
+        background: #a6c895;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      progress::-webkit-progress-bar {
+        background: #a6c895;
+      }
+      progress::-webkit-progress-value {
+        background: var(--green);
+      }
+      progress::-moz-progress-bar {
+        background: var(--green);
       }
       .skip {
         position: fixed;
         top: -80px;
         left: 12px;
-        z-index: 99;
-        background: var(--deep);
-        color: white;
+        z-index: 10;
+        background: var(--surface);
         padding: 12px;
+        font-size: 18px;
       }
       .skip:focus {
-        top: 12px;
+        top: 10px;
       }
-      .pill {
-        font-size: 10px;
-        font-weight: 650;
-        letter-spacing: 1.4px;
-        text-transform: uppercase;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .pill:before {
-        content: "";
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: currentColor;
-      }
-      .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 24px;
-        padding: 14px 23px;
-        text-decoration: none;
-        font-size: 12px;
-        font-weight: 600;
-        border: 2px solid var(--outline);
-        background: var(--lime);
-        color: var(--ink);
-        border-radius: 14px;
-        box-shadow: 0 4px 0 var(--outline);
-        transition:
-          background 0.2s,
-          transform 0.2s;
-      }
-      .button:hover {
+      .no-js {
+        padding: 20px;
         background: var(--yellow);
-        transform: translateY(-2px);
-      }
-      .text-link {
-        font-size: 12px;
-        font-weight: 600;
-        text-decoration: none;
-        border-bottom: 1px solid #6b9462;
-        padding-bottom: 4px;
-      }
-      .text-link:hover {
-        border-color: var(--green);
-      }
-      header {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        background: rgba(201, 237, 204, 0.96);
-        backdrop-filter: blur(14px);
-        border-bottom: 2px solid var(--outline);
-      }
-      .header-inner {
-        height: 86px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 28px;
-      }
-      .brand {
-        display: flex;
-        gap: 11px;
-        align-items: center;
-        text-decoration: none;
-        flex-shrink: 0;
-      }
-      .brand-mark {
-        height: 35px;
-        width: 27px;
-        border: 2px solid var(--outline);
-        border-radius: 7px;
-        background: var(--surface);
-        display: grid;
-        place-items: center;
-        font-family: var(--serif);
-        font-size: 21px;
-        box-shadow: 0 3px 0 var(--outline);
-        line-height: 1;
-      }
-      .brand-name {
-        font-family: var(--serif);
-        font-size: 20px;
-        letter-spacing: -0.5px;
-      }
-      .brand-name small {
-        display: block;
-        font-family: var(--sans);
-        font-size: 8px;
-        letter-spacing: 1.8px;
-        line-height: 1.2;
-        margin-top: 2px;
-        color: var(--muted);
-      }
-      nav {
-        display: flex;
-        gap: 30px;
-      }
-      nav a {
-        font-size: 11px;
-        text-decoration: none;
-        color: var(--muted);
-        position: relative;
-      }
-      nav a:hover,
-      nav a[aria-current] {
-        color: var(--green);
-      }
-      nav a[aria-current]:after {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: -9px;
-        height: 1px;
-        background: var(--green);
-      }
-      .header-note {
-        font-size: 10px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--muted);
-      }
-      .header-note svg {
-        width: 15px;
-        height: 15px;
-      }
-      .hero {
-        padding: 73px 0 0;
-        overflow: hidden;
-      }
-      .hero-main {
-        display: grid;
-        grid-template-columns: 1.04fr 1fr;
-        align-items: center;
-        gap: 14px;
-        min-height: 480px;
-      }
-      .hero h1 {
-        font-size: clamp(49px, 5.8vw, 76px);
-        margin: 22px 0 23px;
-        max-width: 560px;
-      }
-      .hero h1 em {
-        font-weight: 700;
-        font-style: normal;
-        color: var(--green);
-        background: linear-gradient(transparent 65%, var(--yellow) 65%);
-      }
-      .hero-copy > p {
-        font-size: 15px;
-        line-height: 1.85;
-        max-width: 400px;
-      }
-      .hero-copy > .eyebrow {
-        width: fit-content;
-        padding: 7px 12px;
-        border: 1px solid var(--outline);
-        border-radius: 999px;
-        background: var(--surface);
-        font-size: 9px;
-        letter-spacing: 1.6px;
-      }
-      .hero-actions {
-        display: flex;
-        align-items: center;
-        gap: 27px;
-        margin-top: 30px;
-      }
-      .hero-visual {
-        height: 480px;
-        position: relative;
-        isolation: isolate;
-      }
-      .hero-visual:before {
-        content: "";
-        position: absolute;
-        width: 420px;
-        height: 420px;
-        background: #b6e4aa;
-        border-radius: 50%;
-        top: 5px;
-        left: 50%;
-        transform: translateX(-50%);
-      }
-      .hero-visual:after {
-        content: none;
-      }
-      .mascot-scene {
-        position: absolute;
-        inset: -12px 0 12px;
-        display: grid;
-        place-items: center;
-      }
-      .mascot-art {
-        width: 440px;
-        max-width: 100%;
-        height: auto;
-        overflow: visible;
-        filter: drop-shadow(0 10px 0 #8bb47b35);
-      }
-      .mascot-discards {
-        position: absolute;
-        left: 7%;
-        bottom: 21%;
-        display: flex;
-        gap: 8px;
-        transform: rotate(-14deg);
-      }
-      .mascot-discards .tile {
-        --tw: 37px;
-        --th: 52px;
-      }
-      .floating-tiles {
-        position: absolute;
-        left: 58%;
-        top: 64%;
-        display: flex;
-        gap: 8px;
-        transform: rotate(-8deg);
-        filter: drop-shadow(0 12px 12px #3a472620);
-      }
-      .floating-tiles .tile:nth-child(1) {
-        transform: rotate(-12deg) translateY(7px);
-      }
-      .floating-tiles .tile:nth-child(2) {
-        transform: translateY(-8px);
-      }
-      .floating-tiles .tile:nth-child(3) {
-        transform: rotate(13deg) translateY(4px);
-      }
-      .hero-caption {
-        position: absolute;
-        bottom: 3px;
-        left: 0;
-        right: 0;
-        text-align: center;
-        font-family: var(--serif);
-        font-style: normal;
-        color: var(--muted);
-        font-size: 13px;
-        font-weight: 600;
-      }
-      .visual-note {
-        position: absolute;
-        right: -2px;
-        top: 12px;
-        color: var(--muted);
-        font-size: 9px;
-        letter-spacing: 2px;
-        writing-mode: vertical-rl;
-      }
-      .hero-bottom {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        border: 2px solid var(--outline);
-        border-radius: 18px;
-        background: var(--surface);
-        box-shadow: 0 5px 0 #9cbe8e;
-        margin-top: 45px;
-        padding: 21px 25px;
-      }
-      .hero-facts {
-        display: flex;
-        gap: 40px;
-      }
-      .hero-facts div {
-        font-size: 10px;
-        color: var(--muted);
-      }
-      .hero-facts b {
-        font-family: var(--serif);
-        font-size: 23px;
-        font-weight: 700;
-        color: var(--ink);
-        margin-right: 9px;
-      }
-      .hero-bottom > p {
-        font-family: var(--serif);
-        font-size: 14px;
-        font-style: normal;
-      }
-      .hero-bottom > p span {
-        color: var(--red);
       }
       .tile {
         --tw: 53px;
@@ -528,2525 +669,1136 @@
         border: 1px solid #9db18b66;
         border-radius: 2px;
       }
-      .tile.small {
-        --tw: 38px;
-        --th: 53px;
-      }
-      .tile-row {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .tile-row.wrap-tiles {
-        flex-wrap: wrap;
-        row-gap: 14px;
-      }
-      #tiles {
-        border-top: 1px solid var(--line);
-      }
-      .tile-explorer {
-        border: 2px solid var(--outline);
-        border-radius: 20px;
-        overflow: hidden;
-        background: var(--surface);
-        box-shadow: 5px 6px 0 #9cbe8e;
-      }
-      .tabs {
-        display: flex;
-        gap: 32px;
-        padding: 0 30px;
-        border-bottom: 2px solid var(--outline);
-        background: #e0f2ca;
-      }
-      .tab {
-        border: 0;
-        border-bottom: 2px solid transparent;
-        background: none;
-        color: var(--muted);
-        padding: 17px 0;
-        font-size: 12px;
-        font-weight: 700;
-      }
-      .tab[aria-selected="true"] {
-        border-color: var(--green);
-        color: var(--green);
-      }
-      .explorer-body {
-        display: grid;
-        grid-template-columns: 1.42fr 1fr;
-        min-height: 265px;
-      }
-      .tile-gallery {
-        padding: 30px 32px;
-        border-right: 1px solid var(--line);
-      }
-      .gallery-group + .gallery-group {
-        margin-top: 23px;
-      }
-      .gallery-label {
-        font-size: 9px;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 11px;
-        color: var(--muted);
-      }
-      .tile-button {
-        background: none;
-        padding: 0;
-        border: 0;
-        border-radius: 5px;
-        transition: transform 0.18s;
-        position: relative;
-      }
-      .tile-button:hover {
-        transform: translateY(-5px);
-      }
-      .tile-button[aria-pressed="true"]:after {
-        content: "";
-        position: absolute;
-        inset: -4px -4px -7px;
-        border: 2px solid var(--green);
-        border-radius: 11px;
-      }
-      .tile-gallery .tile {
-        --tw: 39px;
-        --th: 53px;
-      }
-      .tile-gallery .tile-row {
-        gap: 9px;
-      }
-      .tile-detail {
-        padding: 31px;
-        display: flex;
-        flex-direction: column;
-        align-items: start;
-        justify-content: center;
-      }
-      .tile-detail .eyebrow {
-        font-size: 9px;
-        color: var(--red);
-        margin-bottom: 10px;
-      }
-      .tile-detail h3 {
-        font-size: 27px;
-        margin-bottom: 10px;
-      }
-      .tile-detail p {
-        font-size: 13px;
-        line-height: 1.8;
-      }
-      .tile-detail .mini-note {
-        margin-top: 15px;
-        padding-top: 14px;
-        border-top: 1px solid var(--line);
-        font-size: 11px;
-      }
-      .helper-note {
-        font-size: 11px;
-        margin-top: 15px;
-        color: var(--muted);
-        display: flex;
-        align-items: start;
-        gap: 8px;
-      }
-      .helper-note span {
-        font-family: var(--serif);
-        font-style: italic;
-        border: 1px solid #6b9462;
-        border-radius: 50%;
-        width: 15px;
-        height: 15px;
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        flex-shrink: 0;
-        margin-top: 2px;
-      }
-      .how-section {
-        padding-top: 15px;
-      }
-      .how-grid {
-        display: grid;
-        grid-template-columns: 0.85fr 1.15fr;
-        gap: 65px;
-      }
-      .steps {
-        border-top: 1px solid var(--line);
-      }
-      .step {
-        border-bottom: 1px solid var(--line);
-      }
-      summary {
-        cursor: pointer;
-        list-style: none;
-      }
-      summary::-webkit-details-marker {
-        display: none;
-      }
-      .step summary {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        padding: 18px 0;
-        font-size: 14px;
-        font-weight: 500;
-      }
-      .step summary:after {
-        content: "+";
-        margin-left: auto;
-        font-size: 19px;
-        font-weight: 300;
-        color: var(--muted);
-      }
-      .step[open] summary:after {
-        content: "−";
-      }
-      .step-num {
-        font-size: 10px;
-        font-weight: 500;
-        letter-spacing: 1px;
-        color: var(--red);
-      }
-      .step-content {
-        padding: 0 26px 21px 33px;
-        font-size: 12px;
-        line-height: 1.85;
-      }
-      .step-content p + p {
-        margin-top: 10px;
-      }
-      .step-content strong {
-        color: var(--ink);
-        font-weight: 600;
-      }
-      .hand-example {
-        background: var(--surface);
-        border: 2px solid var(--outline);
-        border-radius: 18px;
-        padding: 30px;
-        align-self: start;
-        box-shadow: 4px 5px 0 #9cbe8e;
-      }
-      .hand-example h3 {
-        font-size: 28px;
-        margin: 12px 0 10px;
-      }
-      .hand-example > p {
-        font-size: 12px;
-        line-height: 1.8;
-      }
-      .melds {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 24px 18px;
-        margin: 27px 0;
-      }
-      .meld .tile-row {
-        gap: 5px;
-      }
-      .meld .tile {
-        --tw: 44px;
-        --th: 60px;
-      }
-      .meld-label {
-        margin-top: 13px;
-        font-size: 10px;
-        color: var(--muted);
-        display: block;
-      }
-      .meld-label b {
-        font-weight: 600;
-        color: var(--ink);
-      }
-      .pair {
-        grid-column: 1/-1;
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        border-top: 1px solid #b8cda4;
-        padding-top: 19px;
-      }
-      .pair .meld-label {
-        margin: 0;
-      }
-      .hand-footer {
-        padding-top: 17px;
-        border-top: 1px solid #b8cda4;
-        font-size: 10px;
-        color: var(--muted);
-        line-height: 1.7;
-      }
-      .hand-footer strong {
-        color: var(--green);
-      }
-      .learning-path {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin: -8px 0 34px;
-      }
-      .learning-path a {
-        padding: 9px 14px;
-        border: 2px solid var(--outline);
-        border-radius: 12px;
-        font-size: 11px;
-        text-decoration: none;
-        background: var(--surface);
-        font-weight: 600;
-        box-shadow: 0 3px 0 #9cbe8e;
-      }
-      .learning-path a:hover {
-        border-color: var(--green);
-        background: var(--light);
-      }
-      .play-stage {
-        margin-bottom: 25px;
-        max-width: 700px;
-      }
-      .play-stage h3 {
-        font-size: clamp(27px, 3vw, 35px);
-        margin: 9px 0 13px;
-      }
-      .play-stage p {
-        font-size: 13px;
-        line-height: 1.85;
-      }
-      .points-stage {
-        border-top: 1px solid var(--line);
-        padding-top: 39px;
-        margin-top: 42px;
-      }
-      .points-reference {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 12px;
-        line-height: 1.7;
-      }
-      .points-reference caption {
-        text-align: left;
-        font-family: var(--serif);
-        font-size: 23px;
-        margin-bottom: 14px;
-      }
-      .points-reference th,
-      .points-reference td {
-        padding: 12px 0;
-        text-align: left;
-        border-bottom: 1px solid #b8cda4;
-        vertical-align: top;
-      }
-      .points-reference th {
-        font-size: 10px;
-        font-weight: 600;
-      }
-      .points-reference td:first-child {
-        padding-right: 18px;
-        color: var(--muted);
-      }
-      .points-reference td:last-child {
-        white-space: nowrap;
-        font-weight: 600;
-      }
-      .points-hand {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 17px 13px;
-        margin: 22px 0;
-      }
-      .points-hand .tile-row {
-        gap: 4px;
-      }
-      .points-hand .tile {
-        --tw: 33px;
-        --th: 47px;
-      }
-      .scoring-box {
-        margin-top: 36px;
-        display: grid;
-        grid-template-columns: 1fr 2fr;
-        gap: 40px;
-        padding: 25px 0;
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-      }
-      .scoring-box h3 {
-        font-size: 23px;
-      }
-      .scoring-box p {
-        font-size: 12px;
-        line-height: 1.9;
-      }
-      .score-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 9px;
-        margin-top: 12px;
-      }
-      .score-chip {
-        padding: 5px 10px;
-        border: 1px solid var(--line);
-        border-radius: 3px;
-        font-size: 10px;
-        color: var(--muted);
-      }
-      .score-chip b {
-        color: var(--green);
-        margin-right: 5px;
-      }
-      .philosophy {
-        background: #b6dca6;
-        color: var(--ink);
-        position: relative;
-        overflow: hidden;
-        border-top: 2px solid var(--outline);
-        border-bottom: 2px solid var(--outline);
-      }
-      .philosophy:before {
-        content: "東";
-        position: absolute;
-        right: -15px;
-        top: -80px;
-        font-family: var(--serif);
-        font-size: 400px;
-        color: #6b97542b;
-        pointer-events: none;
-      }
-      .philosophy p {
-        color: var(--muted);
-      }
-      .philosophy .eyebrow {
-        color: var(--green);
-      }
-      .philosophy .section-heading > p {
-        font-size: 13px;
-      }
-      .philosophy-intro {
-        max-width: 670px;
-        font-size: 13px;
-        margin: -12px 0 40px;
-        color: var(--muted);
-      }
-      .philosophy-cards {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 18px;
-      }
-      .philosophy-card {
-        border: 2px solid var(--outline);
-        border-radius: 18px;
-        padding: 26px;
-        background: var(--surface);
-        box-shadow: 4px 5px 0 #86b774;
-      }
-      .symbol-illustration {
-        height: 102px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 15px;
-      }
-      .symbol-illustration .tile {
-        --tw: 42px;
-        --th: 59px;
-      }
-      .symbol-illustration .tile-row {
-        gap: 7px;
-      }
-      .symbol-illustration.winds {
-        gap: 7px;
-      }
-      .symbol-illustration.winds .tile:nth-child(even) {
-        transform: translateY(-8px);
-      }
-      .mini-wall {
-        width: 104px;
-        height: 75px;
-        border: 11px solid #dbe2c7;
-        border-top: 14px solid #f1f2de;
-        border-bottom-color: #93a980;
-        transform: rotateX(35deg) rotateZ(-20deg);
-        box-shadow: -4px 6px 0 #738e67;
-        position: relative;
-        background: #2b5440;
-      }
-      .mini-wall:after {
-        content: "";
-        position: absolute;
-        inset: -14px;
-        background: repeating-linear-gradient(
-          90deg,
-          transparent 0,
-          transparent 15px,
-          #3b674935 16px,
-          transparent 17px
-        );
-        pointer-events: none;
-      }
-      .card-number {
-        color: var(--green);
-        font-size: 9px;
-        letter-spacing: 2px;
-        margin-bottom: 9px;
-        font-weight: 700;
-      }
-      .philosophy-card h3 {
-        color: var(--ink);
-        font-size: 27px;
-        margin-bottom: 14px;
-      }
-      .philosophy-card p {
-        font-size: 12px;
-        line-height: 1.85;
-      }
-      .reflection {
-        margin-top: 21px;
-        padding-top: 16px;
-        border-top: 1px solid var(--line);
-      }
-      .reflection span {
-        font-size: 8px;
-        letter-spacing: 1.8px;
-        color: var(--red);
-        text-transform: uppercase;
-        display: block;
-        margin-bottom: 7px;
-      }
-      .reflection p {
-        font-family: var(--serif);
-        font-size: 17px;
-        color: var(--green);
-        line-height: 1.5;
-        font-style: normal;
-        font-weight: 600;
-      }
-      .wind-interlude {
-        display: grid;
-        grid-template-columns: 1fr 1.2fr;
-        gap: 35px;
-        align-items: center;
-        padding: 27px 0 0;
-        margin-top: 27px;
-        border-top: 1px solid #7da26b;
-      }
-      .wind-interlude h3 {
-        font-size: 21px;
-        margin-bottom: 6px;
-      }
-      .wind-interlude p {
-        font-size: 11px;
-      }
-      .wind-controls {
-        display: flex;
-        gap: 8px;
-        margin-top: 13px;
-      }
-      .wind-button {
-        background: var(--surface);
-        color: var(--ink);
-        border: 2px solid var(--outline);
-        width: 42px;
-        height: 39px;
-        border-radius: 9px;
-        font-family: var(--serif);
-        font-size: 21px;
-        box-shadow: 0 3px 0 #82a96e;
-      }
-      .wind-button[aria-pressed="true"] {
-        background: var(--lime);
-        color: var(--ink);
-        border-color: var(--outline);
-      }
-      .wind-result {
-        font-size: 13px;
-        color: var(--muted);
-        line-height: 1.85;
-        background: var(--surface);
-        border: 2px solid var(--outline);
-        border-radius: 15px;
-        padding: 20px;
-      }
-      .wind-result strong {
-        color: var(--green);
-        font-weight: 700;
-      }
-      .scenario-layout {
-        display: grid;
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 28px;
-        align-items: stretch;
-      }
-      .scenario-game {
-        background: var(--surface);
-        border: 2px solid var(--outline);
-        border-radius: 18px;
-        padding: 27px;
-        box-shadow: 4px 5px 0 #9cbe8e;
-      }
-      .scenario-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 15px;
-        border-bottom: 1px solid #b8cda4;
-        padding-bottom: 17px;
-        margin-bottom: 20px;
-      }
-      .round-label {
-        font-size: 10px;
-        font-weight: 600;
-        letter-spacing: 1px;
-      }
-      .remaining {
-        font-size: 10px;
-        color: var(--muted);
-      }
-      .opponent {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        margin-bottom: 22px;
-      }
-      .opponent .tile {
-        --tw: 28px;
-        --th: 39px;
-      }
-      .opponent .tile-row {
-        gap: 3px;
-      }
-      .opponent-label {
-        font-size: 10px;
-        line-height: 1.7;
-        color: var(--muted);
-      }
-      .opponent-label strong {
-        font-size: 11px;
-        color: var(--ink);
-      }
-      .scenario-game > p {
-        font-size: 12px;
-        line-height: 1.85;
-      }
-      .your-hand {
-        margin-top: 22px;
-      }
-      .your-hand > span {
-        font-size: 9px;
-        letter-spacing: 1.3px;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-      .scenario-hand {
-        display: flex;
-        gap: 4px;
-        flex-wrap: wrap;
-        margin-top: 10px;
-        row-gap: 12px;
-      }
-      .scenario-hand .tile {
-        --tw: 31px;
-        --th: 44px;
-      }
-      .scenario-hand .tile:last-child {
-        margin-left: 8px;
-        outline: 1px solid var(--red);
-        outline-offset: 3px;
-      }
-      .hand-key {
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-        margin-top: 18px;
-        font-size: 9px;
-        color: var(--muted);
-      }
-      .danger-key {
-        color: var(--red);
-      }
-      .choices-title {
-        font-family: var(--serif);
-        font-size: 27px;
-        margin-bottom: 8px;
-      }
-      .choices-copy {
-        font-size: 12px;
-        margin-bottom: 18px;
-      }
-      .choices {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-      .choice {
-        display: flex;
-        align-items: center;
-        text-align: left;
-        gap: 14px;
-        width: 100%;
-        background: var(--surface);
-        border: 2px solid var(--outline);
-        border-radius: 13px;
-        padding: 15px 17px;
-        transition:
-          background 0.2s,
-          border-color 0.2s;
-        box-shadow: 0 3px 0 #9cbe8e;
-      }
-      .choice:hover {
-        border-color: var(--outline);
-        background: var(--light);
-      }
-      .choice[aria-pressed="true"] {
-        background: var(--lime);
-        border-color: var(--outline);
-        color: var(--ink);
-      }
-      .choice-letter {
-        font-family: var(--serif);
-        font-size: 22px;
-        width: 23px;
-        flex-shrink: 0;
-      }
-      .choice-main {
-        flex: 1;
-      }
-      .choice-main b {
-        font-size: 12px;
-        font-weight: 600;
-        display: block;
-      }
-      .choice-main small {
-        font-size: 10px;
-        display: block;
-        margin-top: 2px;
-        color: var(--muted);
-      }
-      .choice[aria-pressed="true"] small {
-        color: var(--muted);
-      }
-      .choice-arrow {
-        font-size: 17px;
-      }
-      .scenario-result {
-        margin-top: 21px;
-        padding: 21px;
-        border-left: 6px solid #b97938;
-        background: #fff6ca;
-        min-height: 183px;
-        border: 2px solid var(--outline);
-        border-radius: 15px;
-      }
-      .scenario-result .eyebrow {
-        font-size: 9px;
-        color: var(--red);
-        margin-bottom: 8px;
-      }
-      .scenario-result h3 {
-        font-size: 23px;
-        margin-bottom: 10px;
-      }
-      .scenario-result p {
-        font-size: 12px;
-        line-height: 1.85;
-      }
-      .scenario-result p + p {
-        margin-top: 10px;
-      }
-      .scenario-result strong {
-        font-weight: 600;
-        color: var(--ink);
-      }
-      .result-placeholder {
-        font-family: var(--serif);
-        font-style: normal;
-        font-size: 19px !important;
-        color: var(--muted);
-        max-width: 300px;
-      }
-      .scenario-lesson {
-        display: grid;
-        grid-template-columns: 40px 1fr;
-        align-items: start;
-        gap: 15px;
-        margin-top: 28px;
-        padding: 24px 0 0;
-        border-top: 1px solid var(--line);
-      }
-      .lesson-icon {
-        font-family: var(--serif);
-        font-size: 27px;
-        color: var(--red);
-        line-height: 1.5;
-      }
-      .scenario-lesson p {
-        font-size: 13px;
-        line-height: 1.85;
-      }
-      .scenario-lesson strong {
-        color: var(--ink);
-        font-weight: 500;
-      }
-      .closing {
-        background: #e0f2ca;
-        border-top: 2px solid var(--outline);
-        border-bottom: 2px solid var(--outline);
-        text-align: center;
-        padding: 65px 24px;
-      }
-      .closing .closing-tile {
-        margin-bottom: 23px;
-      }
-      .closing .tile {
-        --tw: 40px;
-        --th: 56px;
-        transform: rotate(-8deg);
-      }
-      .closing h2 {
-        max-width: 660px;
-        margin: 15px auto 22px;
-        font-size: clamp(33px, 4vw, 48px);
-      }
-      .closing h2 em {
-        font-weight: 700;
-        color: var(--green);
-        font-style: normal;
-      }
-      .closing p {
-        font-size: 13px;
-        max-width: 470px;
-        margin: 0 auto 23px;
-      }
-      .table-checklist {
-        display: flex;
-        justify-content: center;
-        gap: 22px;
-        flex-wrap: wrap;
-        margin: 24px auto 30px;
-        max-width: 690px;
-      }
-      .table-checklist span {
-        font-size: 10px;
-        color: var(--muted);
-      }
-      .table-checklist span:before {
-        content: "✓";
-        color: var(--green);
-        margin-right: 7px;
-      }
-      .sources {
-        padding: 27px 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .sources summary {
-        font-size: 11px;
-        font-weight: 500;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .sources summary:after {
-        content: "+";
-        font-size: 19px;
-      }
-      .sources[open] summary:after {
-        content: "−";
-      }
-      .source-content {
-        padding-top: 15px;
-        font-size: 11px;
-        max-width: 820px;
-      }
-      .source-content p + p {
-        margin-top: 10px;
-      }
-      .source-content ul {
-        padding-left: 17px;
-        color: var(--muted);
-        line-height: 2;
-      }
-      .source-content a:hover {
-        color: var(--red);
-      }
-      footer {
-        padding: 26px 0 30px;
-      }
-      .footer-inner {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 24px;
-      }
-      .footer-brand {
-        font-family: var(--serif);
-        font-size: 18px;
-      }
-      .footer-inner p {
-        font-size: 9px;
-        letter-spacing: 0.4px;
-      }
-      .footer-inner > a {
-        font-size: 10px;
-        text-decoration: none;
-      }
-      .reading-progress {
-        height: 2px;
-        background: var(--red);
-        width: 0;
-        position: absolute;
-        bottom: -1px;
-        left: 0;
-        transition: width 0.1s linear;
-      }
-      .no-js {
-        padding: 20px;
-        background: var(--yellow);
-        border: 1px solid var(--line);
-      }
-      @media (min-width: 1450px) {
-        .wrap {
-          width: min(1200px, calc(100% - 140px));
-        }
-        .hero {
-          padding-top: 95px;
-        }
-        .hero-main {
-          min-height: 500px;
-        }
-        .hero h1 {
-          font-size: 80px;
-        }
-        .hero-bottom {
-          margin-top: 65px;
-        }
-      }
-      @media (max-width: 1100px) {
-        .wrap {
-          width: calc(100% - 64px);
-        }
-        .header-note {
-          display: none;
-        }
-        .hero h1 {
-          font-size: 58px;
-        }
-        .hero-visual {
-          transform: scale(0.9);
-          transform-origin: center right;
-        }
-        .hero-facts {
-          gap: 24px;
-        }
-        .hero-bottom > p {
-          font-size: 12px;
-        }
-        .explorer-body {
-          grid-template-columns: 1.3fr 1fr;
-        }
-        .tile-gallery {
-          padding: 28px 23px;
-        }
-        .tile-gallery .tile {
-          --tw: 34px;
-          --th: 48px;
-        }
-        .tile-gallery .tile-row {
-          gap: 7px;
-        }
-        .how-grid {
-          gap: 30px;
-        }
-        .hand-example {
-          padding: 25px;
-        }
-        .scenario-layout {
-          grid-template-columns: 1fr 1fr;
-        }
-        .scenario-hand .tile {
-          --tw: 29px;
-          --th: 41px;
-        }
-        .opponent {
-          gap: 10px;
-        }
-      }
-      @media (max-width: 800px) {
-        .wrap {
-          width: calc(100% - 44px);
-        }
-        .header-inner {
-          height: 74px;
-        }
-        .brand-name {
-          font-size: 18px;
-        }
-        nav {
-          gap: 19px;
-        }
-        nav a {
-          font-size: 10px;
-        }
-        .hero {
-          padding-top: 44px;
-        }
-        .hero-main {
-          grid-template-columns: 1.05fr 1fr;
-          gap: 0;
-          min-height: 420px;
-        }
-        .hero h1 {
-          font-size: 47px;
-          letter-spacing: -1.7px;
-        }
-        .hero-copy > p {
-          font-size: 13px;
-        }
-        .hero-actions {
-          flex-wrap: wrap;
-          gap: 18px;
-        }
-        .hero-actions .button {
-          padding: 12px 16px;
-        }
-        .hero-visual {
-          transform: scale(0.76);
-          width: 390px;
-          transform-origin: left center;
-          margin-left: -20px;
-        }
-        .hero-bottom {
-          margin-top: 20px;
-        }
-        .hero-bottom > p {
-          display: none;
-        }
-        .hero-facts {
-          width: 100%;
-          justify-content: space-between;
-        }
-        .section {
-          padding: 65px 0;
-        }
-        .section-heading {
-          gap: 28px;
-        }
-        .section-heading > p {
-          max-width: 260px;
-          font-size: 12px;
-        }
-        .explorer-body {
-          grid-template-columns: 1fr;
-        }
-        .tile-gallery {
-          border-right: 0;
-          border-bottom: 1px solid var(--line);
-          padding: 25px;
-        }
-        .tile-gallery .tile {
-          --tw: 43px;
-          --th: 59px;
-        }
-        .tile-gallery .tile-row {
-          gap: 10px;
-        }
-        .tile-detail {
-          min-height: 190px;
-          padding: 25px;
-        }
-        .how-section {
-          padding-top: 0;
-        }
-        .how-grid {
-          grid-template-columns: 1fr 1fr;
+
+      @media (max-width: 850px) {
+        .split {
           gap: 25px;
         }
-        .hand-example {
-          padding: 22px;
+        .cards {
+          gap: 15px;
         }
-        .melds {
-          gap: 23px 12px;
+        .card {
+          padding: 20px;
         }
-        .meld .tile {
-          --tw: 34px;
-          --th: 48px;
+        .family-groups {
+          grid-template-columns: 1fr;
         }
-        .meld .tile-row {
-          gap: 4px;
+        .family-groups .card {
+          display: flex;
+          align-items: center;
+          gap: 22px;
         }
-        .scoring-box {
-          grid-template-columns: 1fr 1.7fr;
-          gap: 26px;
+        .family-groups h3 {
+          font-size: 23px;
+          margin: 0;
+          min-width: 135px;
         }
-        .philosophy-cards {
+        .family-groups.two {
+          grid-template-columns: 1fr 1fr;
+        }
+        .family-groups.two .card {
+          display: block;
+        }
+        .family-groups.two h3 {
+          margin-bottom: 22px;
+        }
+        .scenario {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        body {
+          font-size: 20px;
+        }
+        header {
+          padding: 12px 17px;
           gap: 12px;
         }
-        .philosophy-card {
-          padding: 20px 17px;
-        }
-        .philosophy-card h3 {
-          font-size: 24px;
-        }
-        .philosophy-card p {
-          font-size: 11px;
-        }
-        .reflection p {
-          font-size: 16px;
-        }
-        .wind-interlude {
-          gap: 25px;
-        }
-        .scenario-layout {
-          grid-template-columns: 1fr;
-        }
-        .scenario-hand .tile {
-          --tw: 33px;
-          --th: 47px;
-        }
-        .scenario-game {
-          padding: 27px;
-        }
-        .choices-title {
-          margin-top: 10px;
-        }
-        .scenario-result {
-          min-height: 0;
-        }
-        .footer-inner p {
-          max-width: 200px;
-          text-align: center;
-        }
-      }
-      @media (max-width: 580px) {
-        html {
-          scroll-padding-top: 88px;
-        }
-        .wrap {
-          width: calc(100% - 36px);
-        }
-        .header-inner {
-          height: 68px;
-          gap: 15px;
-        }
-        .brand-mark {
-          height: 30px;
-          width: 24px;
-          font-size: 18px;
-        }
-        .brand-name {
+        .brand {
           font-size: 17px;
-        }
-        .brand-name small {
-          font-size: 6px;
-          letter-spacing: 1.1px;
-        }
-        nav {
-          gap: 15px;
-        }
-        nav a {
-          font-size: 10px;
-        }
-        nav a:nth-child(3) {
-          display: none;
-        }
-        .hero {
-          padding-top: 34px;
-        }
-        .hero-main {
-          display: flex;
-          flex-direction: column;
-          align-items: stretch;
-        }
-        .hero-copy {
-          position: relative;
-          z-index: 2;
-        }
-        .hero-copy .eyebrow {
-          font-size: 8px;
-          letter-spacing: 1.6px;
-        }
-        .hero h1 {
-          font-size: 53px;
-          line-height: 1.06;
-          margin: 19px 0 20px;
-          max-width: 400px;
-        }
-        .hero-copy > p {
-          max-width: 340px;
-          font-size: 13px;
-          line-height: 1.85;
-        }
-        .hero-actions {
-          margin-top: 24px;
-          gap: 23px;
-        }
-        .hero-visual {
-          height: 343px;
-          width: 390px;
-          align-self: center;
-          transform: scale(0.77);
-          transform-origin: 50% 30%;
-          margin: 6px 0 -48px;
-        }
-        .hero-caption {
-          bottom: -40px;
-          font-size: 15px;
-        }
-        .hero-bottom {
-          margin-top: 16px;
-          padding: 20px 0;
-        }
-        .hero-facts {
-          gap: 15px;
-        }
-        .hero-facts b {
-          font-size: 22px;
-          margin-right: 5px;
-        }
-        .hero-facts div {
-          font-size: 9px;
-        }
-        .section {
-          padding: 53px 0;
-        }
-        h2 {
-          font-size: 39px;
-          letter-spacing: -1.5px;
-        }
-        .section-heading {
-          display: block;
-          margin-bottom: 27px;
-        }
-        .section-heading > p {
-          margin-top: 18px;
-          max-width: 340px;
-          font-size: 12px;
-        }
-        .section-heading h2 {
-          margin-top: 11px;
-        }
-        .tabs {
-          padding: 0 18px;
-          gap: 20px;
-          justify-content: space-between;
-        }
-        .tab {
-          font-size: 10px;
-          padding: 15px 0;
-        }
-        .tile-gallery {
-          padding: 23px 18px;
-        }
-        .tile-gallery .tile-row {
-          gap: 6px;
-          justify-content: space-between;
-        }
-        .tile-gallery .tile {
-          --tw: clamp(20px, calc((100vw - 122px) / 9), 29px);
-          --th: calc(var(--tw) * 1.48);
-          border-bottom-width: 4px;
-        }
-        .tile .tiny-label {
-          font-size: 6px;
-          left: 2px;
-        }
-        .tile-detail {
-          padding: 24px 21px;
-          min-height: 210px;
-        }
-        .tile-detail h3 {
-          font-size: 25px;
-        }
-        .how-section {
-          padding-top: 0;
-        }
-        .how-grid {
-          grid-template-columns: 1fr;
-          gap: 27px;
-        }
-        .step summary {
-          padding: 16px 0;
-        }
-        .hand-example {
-          padding: 25px;
-        }
-        .meld .tile {
-          --tw: 38px;
-          --th: 54px;
-        }
-        .melds {
-          gap: 25px;
-        }
-        .scoring-box {
-          grid-template-columns: 1fr;
-          gap: 13px;
-          margin-top: 28px;
-          padding: 24px 0;
-        }
-        .score-chips {
-          gap: 7px;
-        }
-        .score-chip {
-          font-size: 9px;
-        }
-        .philosophy-intro {
-          font-size: 12px;
-          margin: -5px 0 27px;
-        }
-        .philosophy-cards {
-          grid-template-columns: 1fr;
-          gap: 15px;
-        }
-        .philosophy-card {
-          padding: 23px;
-          display: grid;
-          grid-template-columns: 74px 1fr;
-          column-gap: 20px;
-        }
-        .symbol-illustration {
-          grid-column: 1;
-          grid-row: 1/5;
-          height: 120px;
-          align-self: center;
-          margin: 0;
-          transform: scale(0.66);
-          width: 90px;
-          transform-origin: 45% 50%;
-          margin-left: -9px;
-        }
-        .symbol-illustration.winds {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 9px;
-          height: auto;
-        }
-        .symbol-illustration.winds .tile:nth-child(even) {
-          transform: none;
-        }
-        .philosophy-card .card-number,
-        .philosophy-card h3,
-        .philosophy-card > p {
-          grid-column: 2;
-        }
-        .philosophy-card h3 {
-          font-size: 26px;
-          margin-bottom: 12px;
-        }
-        .philosophy-card p {
-          font-size: 12px;
-        }
-        .reflection {
-          grid-column: 1/-1;
-          margin-top: 18px;
-          padding-top: 15px;
-        }
-        .reflection p {
-          font-size: 19px;
-        }
-        .wind-interlude {
-          grid-template-columns: 1fr;
-          gap: 19px;
-        }
-        .wind-result {
-          font-size: 12px;
-        }
-        .scenario-game {
-          padding: 22px 18px;
-        }
-        .scenario-top {
           gap: 8px;
         }
-        .round-label {
-          font-size: 9px;
+        .brand-mark {
+          width: 29px;
+          height: 35px;
+          font-size: 23px;
         }
-        .remaining {
-          font-size: 9px;
+        .jump label {
+          display: none;
         }
-        .opponent {
-          align-items: start;
-          flex-wrap: wrap;
-          gap: 12px;
+        select {
+          width: 135px;
+          max-width: 35vw;
+          font-size: 16px;
         }
-        .opponent .tile {
-          --tw: 25px;
-          --th: 35px;
+        h1,
+        h2 {
+          font-size: 42px;
+          letter-spacing: -1.1px;
         }
-        .opponent-label {
-          font-size: 9px;
+        .slide {
+          padding: 30px 22px 40px;
         }
-        .scenario-hand {
-          gap: 4px;
-          row-gap: 12px;
+        .slide-heading {
+          margin-bottom: 25px;
         }
-        .scenario-hand .tile {
-          --tw: 29px;
-          --th: 41px;
+        .kicker {
+          font-size: 14px;
+          letter-spacing: 1.2px;
         }
-        .scenario-hand .tile:last-child {
-          margin-left: 4px;
+        .split,
+        .cards {
+          grid-template-columns: 1fr;
+          gap: 22px;
         }
-        .hand-key {
-          font-size: 8px;
+        .hero-art {
+          order: -1;
         }
-        .choices-title {
-          font-size: 28px;
+        .mascot-art {
+          width: 170px;
+        }
+        .lead {
+          font-size: 23px;
+        }
+        .card p {
+          font-size: 20px;
+        }
+        .family-groups .card {
+          display: block;
+        }
+        .family-groups h3 {
+          margin-bottom: 20px;
+        }
+        .family-groups.two {
+          grid-template-columns: 1fr;
+        }
+        .hand-card {
+          padding: 20px;
+        }
+        .hand .tile {
+          --tw: 46px;
+          --th: 64px;
+        }
+        .scenario .tile {
+          --tw: 37px;
+          --th: 52px;
+        }
+        .hand {
+          gap: 24px 16px;
+        }
+        .wall-art {
+          width: 180px;
+          height: 180px;
+          border-width: 22px;
+        }
+        .quote {
+          font-size: 29px;
+        }
+        .scenario {
+          gap: 24px;
         }
         .choice {
-          padding: 15px;
-        }
-        .scenario-lesson {
-          grid-template-columns: 24px 1fr;
-          gap: 12px;
-        }
-        .scenario-lesson p {
-          font-size: 12px;
-        }
-        .closing {
-          padding: 49px 22px;
-        }
-        .closing h2 {
-          font-size: 38px;
-        }
-        .closing p {
-          font-size: 12px;
-        }
-        .table-checklist {
-          gap: 12px 18px;
-          max-width: 300px;
-        }
-        .table-checklist span {
-          font-size: 9px;
-        }
-        .footer-inner {
-          flex-wrap: wrap;
-          gap: 14px;
-        }
-        .footer-inner p {
-          order: 3;
-          max-width: none;
-          width: 100%;
+          flex-basis: 100%;
           text-align: left;
+          font-size: 18px;
         }
-        .source-content {
-          font-size: 10px;
+        footer {
+          padding: 13px 17px max(13px, env(safe-area-inset-bottom));
+        }
+        footer .button {
+          font-size: 17px;
+          padding: 10px 16px;
+          min-width: 83px;
+        }
+        .keyboard-tip {
+          display: none;
+        }
+        .slide-count {
+          font-size: 16px;
         }
       }
       @media (max-width: 360px) {
-        .hero h1 {
-          font-size: 46px;
+        .brand {
+          font-size: 16px;
         }
-        .brand-name {
-          font-size: 15px;
+        .brand-mark {
+          display: none;
         }
-        nav {
-          gap: 10px;
+        .slide {
+          padding-inline: 18px;
         }
-        .tile-gallery .tile {
-          --tw: clamp(20px, calc((100vw - 122px) / 9), 25px);
-          --th: calc(var(--tw) * 1.48);
+        h1,
+        h2 {
+          font-size: 38px;
         }
-        .tabs {
-          gap: 12px;
-        }
-        .tab {
-          font-size: 9px;
-        }
-        .meld .tile {
-          --tw: 31px;
-          --th: 45px;
-        }
-        .scenario-hand .tile {
-          --tw: 26px;
-          --th: 38px;
+        .tile {
+          --tw: 46px;
+          --th: 64px;
         }
       }
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
+      @media (prefers-reduced-motion: no-preference) {
+        .deck .slide:not([hidden]) .slide-inner {
+          animation: arrive 0.2s ease-out;
         }
-        *,
-        *:before,
-        *:after {
-          transition: none !important;
-          animation: none !important;
+        @keyframes arrive {
+          from {
+            opacity: 0;
+            transform: translateY(7px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
         }
       }
       @media print {
-        header {
-          position: static;
+        body.deck {
+          display: block;
+          height: auto;
+          overflow: visible;
+          background: white;
+          font-size: 18px;
         }
-        nav,
-        .hero-actions,
-        .hero-visual,
+        .deck main {
+          overflow: visible;
+        }
+        .deck .slide,
+        .deck .slide[hidden] {
+          display: block !important;
+          min-height: 0;
+          break-after: page;
+          padding: 28px;
+        }
+        header,
+        footer,
+        .hero-action,
+        .jump,
+        .tabs,
         .choices,
-        .reading-progress,
-        .wind-controls {
-          display: none;
+        .wind-buttons {
+          display: none !important;
         }
-        .wrap {
-          width: 100%;
+        .family-panel[hidden] {
+          display: block !important;
         }
-        .section {
-          padding: 28px 0;
+        .family-panel {
+          margin-bottom: 24px;
         }
-        .philosophy {
-          background: #fff;
-          color: var(--ink);
+        .card {
+          box-shadow: none;
         }
-        .philosophy p,
-        .philosophy h3,
-        .reflection p {
-          color: var(--ink);
-        }
-        .philosophy-card {
-          border-color: #ccc;
-        }
-        .step-content {
+        details {
           display: block;
         }
-        .section,
-        .tile-explorer,
-        .philosophy-card,
-        .scenario-game {
-          break-inside: avoid;
-        }
-        a {
-          color: inherit;
+        details > :not(summary) {
+          display: block !important;
         }
       }
     </style>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#slide-title">Skip to slide</a>
     <header>
-      <div class="wrap header-inner">
-        <a class="brand" href="#" aria-label="The Four Winds, back to top"
-          ><span class="brand-mark" aria-hidden="true">東</span
-          ><span class="brand-name"
-            >The Four Winds<small>A MAHJONG FIELD GUIDE</small></span
-          ></a
-        >
-        <nav aria-label="Main navigation">
-          <a href="#tiles">The tiles</a><a href="#how-to-play">The game</a
-          ><a href="#philosophy">The philosophy</a
-          ><a href="#your-move">Your move</a>
-        </nav>
-        <span class="header-note"
-          ><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <circle cx="10" cy="10" r="7" stroke="currentColor" />
-            <path d="M10 6v4l3 2" stroke="currentColor" /></svg
-          >A little learning. A lifelong game.</span
-        >
+      <a class="brand" href="#welcome"
+        ><span class="brand-mark" aria-hidden="true">東</span>The Four Winds</a
+      >
+      <div class="jump" id="jump-controls" hidden>
+        <label for="slide-jump">Jump to</label
+        ><select id="slide-jump" aria-label="Jump to a slide"></select>
       </div>
-      <div class="reading-progress" aria-hidden="true"></div>
     </header>
-    <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="wrap">
-          <div class="hero-main">
-            <div class="hero-copy">
-              <div class="eyebrow red">
-                Hong Kong style · A beginner’s field guide
-              </div>
-              <h1 id="hero-title">
-                A game of tiles.<br />A way of <em>seeing.</em>
-              </h1>
-              <p>
-                Four people. A table of possibilities. Learn to play Hong Kong
-                mahjong, and discover what the game can teach us about chance,
-                change, and choosing well.
-              </p>
-              <div class="hero-actions">
-                <a href="#tiles" class="button"
-                  >Learn the game <span aria-hidden="true">↗</span></a
-                ><a href="#philosophy" class="text-link"
-                  >Look beyond the tiles <span aria-hidden="true">↓</span></a
-                >
-              </div>
-            </div>
-            <div
-              class="hero-visual"
-              role="img"
-              aria-label="A smiling green sprout perched on a cream mahjong tile, with little stars and colourful tiles around it"
-            >
-              <div class="visual-note" aria-hidden="true">
-                好運 · A LITTLE LUCK, A LITTLE LEARNING
-              </div>
-              <div class="mascot-scene" aria-hidden="true">
-                <svg
-                  class="mascot-art"
-                  viewBox="0 0 460 440"
-                  xmlns="http://www.w3.org/2000/svg"
-                  focusable="false"
-                >
-                  <defs>
-                    <path
-                      id="lucky-star"
-                      d="m0-18 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1Z"
-                    />
-                  </defs>
-                  <ellipse
-                    cx="237"
-                    cy="392"
-                    rx="120"
-                    ry="16"
-                    fill="#84b66d"
-                    opacity=".3"
-                  />
-                  <g
-                    fill="#fff0ad"
-                    stroke="#30412a"
-                    stroke-width="3"
-                    stroke-linejoin="round"
-                  >
-                    <use
-                      href="#lucky-star"
-                      transform="translate(104 103) rotate(-16)"
-                    />
-                    <use
-                      href="#lucky-star"
-                      transform="translate(347 160) rotate(12) scale(.8)"
-                    />
-                    <use
-                      href="#lucky-star"
-                      transform="translate(354 309) rotate(-14) scale(.6)"
-                    />
-                  </g>
-                  <g
-                    fill="none"
-                    stroke="#fffef2"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                  >
-                    <path
-                      d="M92 245v17m-8-8h16m249-181v17m-8-8h16M133 351v12m-6-6h12"
-                    />
-                    <path d="m294 44 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" />
-                  </g>
-                  <g
-                    stroke="#30412a"
-                    stroke-width="4"
-                    stroke-linejoin="round"
-                    stroke-linecap="round"
-                  >
-                    <path
-                      d="m155 165 31-23 131 9q16 1 17 18l-4 180q0 16-16 23l-30 14Z"
-                      fill="#a3d368"
-                    />
-                    <path d="m155 165 31-23 131 9-30 24Z" fill="#fffef2" />
-                    <path
-                      d="M149 169q-15 3-15 21l-4 168q0 17 18 19l136 12q17 2 18-17l3-176q0-17-18-19Z"
-                      fill="#fffef2"
-                    />
-                    <path
-                      d="m147 194-3 160"
-                      stroke="#e5ead3"
-                      stroke-width="6"
-                    />
-                    <path d="M283 195v153" stroke="#e5ead3" stroke-width="4" />
-                    <path d="M291 167q27-19 34-3t-17 24" fill="#c4ed7a" />
-                    <path d="M199 70q-26-14-27-39 29-3 45 31" fill="#8ecb5e" />
-                    <path d="M218 63q3-32 33-38 12 29-19 46" fill="#c4ed7a" />
-                    <path
-                      d="M225 66q-52-1-59 45-8 46 37 63 40 15 68-15 26-27 7-62-17-29-53-31Z"
-                      fill="#c4ed7a"
-                    />
-                    <path
-                      d="M181 148q-17-8-22 5t14 22l30 5q17 1 16-11t-18-13Z"
-                      fill="#c4ed7a"
-                    />
-                    <path
-                      d="M261 157q-13-9-20 2t7 19l26 2q14-1 14-10t-13-12Z"
-                      fill="#c4ed7a"
-                    />
-                    <path
-                      d="M196 89q-13 7-17 20"
-                      fill="none"
-                      stroke="#edf9c8"
-                      stroke-width="6"
-                    />
-                  </g>
-                  <g fill="#30412a">
-                    <ellipse cx="207" cy="126" rx="3.8" ry="5.2" />
-                    <ellipse cx="248" cy="125" rx="3.8" ry="5.2" />
-                  </g>
-                  <g fill="#efa9a0">
-                    <ellipse cx="192" cy="139" rx="9" ry="5" />
-                    <ellipse cx="262" cy="137" rx="9" ry="5" />
-                  </g>
-                  <path
-                    d="M218 138q10 11 20-1"
-                    fill="none"
-                    stroke="#30412a"
-                    stroke-width="3.5"
-                    stroke-linecap="round"
-                  />
-                  <g fill="#d7f69b" stroke="#3d7d34" stroke-width="4">
-                    <circle cx="218" cy="239" r="29" />
-                    <circle cx="216" cy="322" r="29" />
-                  </g>
-                  <g fill="#3d7d34">
-                    <circle cx="208" cy="235" r="2.6" />
-                    <circle cx="227" cy="235" r="2.6" />
-                    <circle cx="206" cy="318" r="2.6" />
-                    <circle cx="225" cy="318" r="2.6" />
-                  </g>
-                  <g
-                    fill="none"
-                    stroke="#3d7d34"
-                    stroke-width="2.8"
-                    stroke-linecap="round"
-                  >
-                    <path d="M211 245q7 6 13-1m-15 84q7 6 13-1" />
-                  </g>
-                  <g fill="#efa9a0">
-                    <circle cx="200" cy="245" r="3" />
-                    <circle cx="235" cy="245" r="3" />
-                    <circle cx="198" cy="328" r="3" />
-                    <circle cx="233" cy="328" r="3" />
-                  </g>
-                </svg>
-              </div>
-              <div
-                class="mascot-discards"
-                id="hero-discards"
-                aria-hidden="true"
-              ></div>
-              <div
-                class="floating-tiles"
-                id="hero-tiles"
-                aria-hidden="true"
-              ></div>
-              <div class="hero-caption">
-                Luck brings the tiles. You decide how to play them.
-              </div>
-            </div>
-          </div>
-          <div class="hero-bottom">
-            <div class="hero-facts">
-              <div><b>4</b> players at the table</div>
-              <div><b>144</b> tiles, with flowers</div>
-              <div><b>1</b> decision at a time</div>
-            </div>
-            <p>A little strategy. A little luck. <span>A lot of life.</span></p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="tiles" aria-labelledby="tiles-title">
-        <div class="wrap">
-          <div class="section-heading">
-            <div>
-              <div class="eyebrow red">01 / Meet your possibilities</div>
-              <h2 id="tiles-title">Every tile has a place.</h2>
-            </div>
-            <p>
-              Start with the families. There are four copies of every suit and
-              honour tile. Knowing what you hold is the beginning of knowing
-              what to do.
+    <noscript
+      ><p class="no-js">
+        JavaScript is off. All slides are shown below; interactive examples need
+        JavaScript.
+      </p></noscript
+    >
+    <main id="main" aria-label="Hong Kong mahjong slide deck">
+      <section
+        class="slide"
+        id="welcome"
+        data-slide
+        data-title="Welcome"
+        aria-labelledby="slide-title"
+      >
+        <div class="slide-inner split">
+          <div>
+            <span class="pill">Hong Kong mahjong · 香港麻將</span>
+            <h1 id="slide-title" tabindex="-1">
+              A little luck.<br /><em>A thoughtful move.</em>
+            </h1>
+            <p class="lead">
+              Learn the game. Find your rhythm.<br />Take a little wisdom off
+              the table.
             </p>
-          </div>
-          <noscript
-            ><p class="no-js">
-              The rules and reflections below work without JavaScript. Enable
-              JavaScript to explore individual tiles and try the decision
-              exercise.
-            </p></noscript
-          >
-          <div class="tile-explorer">
-            <div class="tabs" role="tablist" aria-label="Tile families">
-              <button
-                type="button"
-                class="tab"
-                role="tab"
-                aria-selected="true"
-                aria-controls="tile-panel"
-                id="tab-suits"
-                data-family="suits"
-              >
-                The three suits</button
-              ><button
-                type="button"
-                class="tab"
-                role="tab"
-                aria-selected="false"
-                aria-controls="tile-panel"
-                id="tab-honours"
-                tabindex="-1"
-                data-family="honours"
-              >
-                Winds &amp; dragons</button
-              ><button
-                type="button"
-                class="tab"
-                role="tab"
-                aria-selected="false"
-                aria-controls="tile-panel"
-                id="tab-flowers"
-                tabindex="-1"
-                data-family="flowers"
-              >
-                Flowers &amp; seasons
+            <p class="note">Chicken hands → points → lessons for life.</p>
+            <div class="hero-action" id="start-control" hidden>
+              <button class="button" type="button" data-go="tiles">
+                Let’s play <span aria-hidden="true">→</span>
               </button>
             </div>
-            <div
-              class="explorer-body"
-              role="tabpanel"
-              id="tile-panel"
-              aria-labelledby="tab-suits"
+          </div>
+          <div
+            class="hero-art"
+            role="img"
+            aria-label="A green sprout smiling on a cream mahjong tile"
+          >
+            <svg
+              class="mascot-art"
+              viewBox="0 0 460 440"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
             >
-              <div class="tile-gallery" id="tile-gallery"></div>
-              <div
-                class="tile-detail"
-                id="tile-detail"
-                aria-live="polite"
-              ></div>
+              <defs>
+                <path
+                  id="lucky-star"
+                  d="m0-18 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1Z"
+                />
+              </defs>
+              <ellipse
+                cx="237"
+                cy="392"
+                rx="120"
+                ry="16"
+                fill="#84b66d"
+                opacity=".3"
+              />
+              <g
+                fill="#fff0ad"
+                stroke="#30412a"
+                stroke-width="3"
+                stroke-linejoin="round"
+              >
+                <use
+                  href="#lucky-star"
+                  transform="translate(104 103) rotate(-16)"
+                />
+                <use
+                  href="#lucky-star"
+                  transform="translate(347 160) rotate(12) scale(.8)"
+                />
+                <use
+                  href="#lucky-star"
+                  transform="translate(354 309) rotate(-14) scale(.6)"
+                />
+              </g>
+              <g
+                fill="none"
+                stroke="#fffef2"
+                stroke-width="3"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M92 245v17m-8-8h16m249-181v17m-8-8h16M133 351v12m-6-6h12"
+                />
+                <path d="m294 44 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" />
+              </g>
+              <g
+                stroke="#30412a"
+                stroke-width="4"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path
+                  d="m155 165 31-23 131 9q16 1 17 18l-4 180q0 16-16 23l-30 14Z"
+                  fill="#a3d368"
+                />
+                <path d="m155 165 31-23 131 9-30 24Z" fill="#fffef2" />
+                <path
+                  d="M149 169q-15 3-15 21l-4 168q0 17 18 19l136 12q17 2 18-17l3-176q0-17-18-19Z"
+                  fill="#fffef2"
+                />
+                <path d="m147 194-3 160" stroke="#e5ead3" stroke-width="6" />
+                <path d="M283 195v153" stroke="#e5ead3" stroke-width="4" />
+                <path d="M291 167q27-19 34-3t-17 24" fill="#c4ed7a" />
+                <path d="M199 70q-26-14-27-39 29-3 45 31" fill="#8ecb5e" />
+                <path d="M218 63q3-32 33-38 12 29-19 46" fill="#c4ed7a" />
+                <path
+                  d="M225 66q-52-1-59 45-8 46 37 63 40 15 68-15 26-27 7-62-17-29-53-31Z"
+                  fill="#c4ed7a"
+                />
+                <path
+                  d="M181 148q-17-8-22 5t14 22l30 5q17 1 16-11t-18-13Z"
+                  fill="#c4ed7a"
+                />
+                <path
+                  d="M261 157q-13-9-20 2t7 19l26 2q14-1 14-10t-13-12Z"
+                  fill="#c4ed7a"
+                />
+                <path
+                  d="M196 89q-13 7-17 20"
+                  fill="none"
+                  stroke="#edf9c8"
+                  stroke-width="6"
+                />
+              </g>
+              <g fill="#30412a">
+                <ellipse cx="207" cy="126" rx="3.8" ry="5.2" />
+                <ellipse cx="248" cy="125" rx="3.8" ry="5.2" />
+              </g>
+              <g fill="#efa9a0">
+                <ellipse cx="192" cy="139" rx="9" ry="5" />
+                <ellipse cx="262" cy="137" rx="9" ry="5" />
+              </g>
+              <path
+                d="M218 138q10 11 20-1"
+                fill="none"
+                stroke="#30412a"
+                stroke-width="3.5"
+                stroke-linecap="round"
+              />
+              <g fill="#d7f69b" stroke="#3d7d34" stroke-width="4">
+                <circle cx="218" cy="239" r="29" />
+                <circle cx="216" cy="322" r="29" />
+              </g>
+              <g fill="#3d7d34">
+                <circle cx="208" cy="235" r="2.6" />
+                <circle cx="227" cy="235" r="2.6" />
+                <circle cx="206" cy="318" r="2.6" />
+                <circle cx="225" cy="318" r="2.6" />
+              </g>
+              <g
+                fill="none"
+                stroke="#3d7d34"
+                stroke-width="2.8"
+                stroke-linecap="round"
+              >
+                <path d="M211 245q7 6 13-1m-15 84q7 6 13-1" />
+              </g>
+              <g fill="#efa9a0">
+                <circle cx="200" cy="245" r="3" />
+                <circle cx="235" cy="245" r="3" />
+                <circle cx="198" cy="328" r="3" />
+                <circle cx="233" cy="328" r="3" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+      <section
+        class="slide"
+        id="tiles"
+        data-slide
+        data-title="Meet the tiles."
+        aria-labelledby="title-tiles"
+      >
+        <div class="slide-inner">
+          <div class="slide-heading">
+            <span class="kicker">The basics</span>
+            <h2 id="title-tiles" tabindex="-1">Meet the tiles.</h2>
+          </div>
+          <div
+            class="tabs"
+            id="family-tabs"
+            role="tablist"
+            aria-label="Tile families"
+            hidden
+          >
+            <button
+              type="button"
+              class="tab"
+              id="tab-suits"
+              role="tab"
+              aria-controls="panel-suits"
+              aria-selected="true"
+              data-family="suits"
+            >
+              Numbered suits
+            </button>
+            <button
+              type="button"
+              class="tab"
+              id="tab-honours"
+              role="tab"
+              aria-controls="panel-honours"
+              aria-selected="false"
+              tabindex="-1"
+              data-family="honours"
+            >
+              Honours
+            </button>
+            <button
+              type="button"
+              class="tab"
+              id="tab-flowers"
+              role="tab"
+              aria-controls="panel-flowers"
+              aria-selected="false"
+              tabindex="-1"
+              data-family="flowers"
+            >
+              Flowers
+            </button>
+          </div>
+          <div class="family-panel" id="panel-suits">
+            <div class="family-groups">
+              <div class="card">
+                <h3>Bamboo · 索</h3>
+                <div class="tile-row" data-hand="b1,b2,b3"></div>
+              </div>
+              <div class="card">
+                <h3>Dots · 筒</h3>
+                <div class="tile-row" data-hand="d1,d2,d3"></div>
+              </div>
+              <div class="card">
+                <h3>Characters · 萬</h3>
+                <div class="tile-row" data-hand="c1,c2,c3"></div>
+              </div>
+            </div>
+            <p>
+              Each suit runs from <strong>1 to 9</strong>. There are four copies
+              of each tile.
+            </p>
+          </div>
+          <div class="family-panel" id="panel-honours">
+            <div class="family-groups two">
+              <div class="card">
+                <h3>Four winds</h3>
+                <div class="tile-row" data-hand="we,ws,ww,wn"></div>
+              </div>
+              <div class="card">
+                <h3>Three dragons</h3>
+                <div class="tile-row" data-hand="dr,dg,dw"></div>
+              </div>
+            </div>
+            <p>
+              Honours make matching sets,
+              <strong>never number sequences</strong>. Four copies of each.
+            </p>
+          </div>
+          <div class="family-panel" id="panel-flowers">
+            <div class="family-groups two">
+              <div class="card">
+                <h3>Four flowers</h3>
+                <div class="tile-row" data-hand="f1,f2,f3,f4"></div>
+              </div>
+              <div class="card">
+                <h3>Four seasons</h3>
+                <div class="tile-row" data-hand="s1,s2,s3,s4"></div>
+              </div>
+            </div>
+            <p>
+              One of each. Reveal it, then take a replacement from the back of
+              the wall. These stay outside your hand; bonuses vary by table.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        class="slide"
+        id="chicken-hand"
+        data-slide
+        data-title="First, learn the shape."
+        aria-labelledby="title-chicken-hand"
+      >
+        <div class="slide-inner">
+          <div class="slide-heading">
+            <span class="kicker">Part one · Chicken hand / 雞糊</span>
+            <h2 id="title-chicken-hand" tabindex="-1">
+              First, learn the shape.
+            </h2>
+          </div>
+          <p class="lead">
+            A standard winning hand = <strong>four sets + one pair.</strong>
+          </p>
+          <div class="card hand-card" style="margin-top: 26px">
+            <div
+              class="hand"
+              aria-label="Chicken-hand example: four sets and a West pair"
+            >
+              <div class="meld">
+                <div class="tile-row" data-hand="b1,b2,b3"></div>
+                <span class="meld-label">Sequence</span>
+              </div>
+              <div class="meld">
+                <div class="tile-row" data-hand="d4,d5,d6"></div>
+                <span class="meld-label">Sequence</span>
+              </div>
+              <div class="meld">
+                <div class="tile-row" data-hand="c7,c8,c9"></div>
+                <span class="meld-label">Sequence</span>
+              </div>
+              <div class="meld">
+                <div class="tile-row" data-hand="b5,b5,b5"></div>
+                <span class="meld-label">Triplet</span>
+              </div>
+              <div class="meld">
+                <div class="tile-row" data-hand="ww,ww"></div>
+                <span class="meld-label">Pair</span>
+              </div>
             </div>
           </div>
-          <p class="helper-note">
-            <span aria-hidden="true">i</span>Tap a tile to get acquainted. A
-            full set has 108 suit tiles, 28 honours, and 8 unique flowers and
-            seasons. Without the optional flowers, use 136 tiles.
+          <p class="note">
+            A <strong>chicken hand</strong> is complete but worth
+            <strong>0 faan</strong>. Agree to allow it while learning. This
+            example assumes an exposed discard win, with no extra bonuses.
           </p>
         </div>
       </section>
-
       <section
-        class="section how-section"
-        id="how-to-play"
-        aria-labelledby="game-title"
+        class="slide"
+        id="setup"
+        data-slide
+        data-title="Four players. One shared wall."
+        aria-labelledby="title-setup"
       >
-        <div class="wrap">
-          <div class="section-heading">
-            <div>
-              <div class="eyebrow red">02 / Find your rhythm</div>
-              <h2 id="game-title">First the hand.<br />Then the points.</h2>
-            </div>
-            <p>
-              Learn Hong Kong mahjong in two passes: start with chicken hands to
-              learn the rhythm, then add points and scoring patterns.
-            </p>
+        <div class="slide-inner">
+          <div class="slide-heading">
+            <span class="kicker">Part one · Set up</span>
+            <h2 id="title-setup" tabindex="-1">
+              Four players. One shared wall.
+            </h2>
           </div>
-          <div class="learning-path" aria-label="Two stages of learning">
-            <a href="#chicken-hand">01 · Chicken hand: the basics ↓</a>
-            <a href="#playing-for-points">02 · Playing for points ↓</a>
-          </div>
-          <div class="play-stage" id="chicken-hand">
-            <div class="eyebrow red">Part one / Chicken hand · 雞糊</div>
-            <h3>Learn to finish a hand.</h3>
-            <p>
-              A <strong>chicken hand</strong> is a complete hand worth
-              <strong>0 faan</strong> under your table’s scoring rules. For your
-              first practice games, agree to allow zero-faan wins and focus on
-              four sets and a pair. You can still make higher-scoring hands; you
-              simply do not need to chase points yet.
-            </p>
-          </div>
-          <div class="how-grid">
-            <div class="steps">
-              <details class="step" open>
-                <summary>
-                  <span class="step-num">01</span>Build the walls. Take your
-                  seat.
-                </summary>
-                <div class="step-content">
-                  <p>
-                    Shuffle face down. Each player builds a two-tier wall:
-                    <strong>18 stacks of two</strong> with 144 tiles, or 17
-                    stacks with 136. Bring the four walls together into a
-                    square.
-                  </p>
-                  <p>
-                    Assign seats East, South, West, North counterclockwise. East
-                    is the dealer. Use your table’s dice procedure to select a
-                    break in the wall; draw from that opening. East begins with
-                    <strong>14 tiles</strong>; everyone else has 13.
-                  </p>
-                </div>
-              </details>
-              <details class="step">
-                <summary>
-                  <span class="step-num">02</span>Draw one. Let one go.
-                </summary>
-                <div class="step-content">
-                  <p>
-                    East starts by discarding. Play proceeds
-                    <strong
-                      >counterclockwise: East → South → West → North</strong
-                    >. On your turn, draw from the live end of the wall, then
-                    discard one tile face up into the centre.
-                  </p>
-                  <p>
-                    Your hand normally returns to 13 tiles after a discard.
-                    Flowers and seasons are exposed separately and replaced from
-                    the back of the wall; they are not part of your winning
-                    hand.
-                  </p>
-                </div>
-              </details>
-              <details class="step">
-                <summary>
-                  <span class="step-num">03</span>Make a set, or claim a
-                  discard.
-                </summary>
-                <div class="step-content">
-                  <p>
-                    A <strong>chow</strong> is three consecutive numbers of the
-                    same suit, such as 2–3–4 bamboo. A <strong>pung</strong> is
-                    three identical tiles. A <strong>kong</strong> is four
-                    identical tiles: expose or declare it under your table’s
-                    rules, then take a replacement tile from the back so your
-                    hand stays the right size.
-                  </p>
-                  <p>
-                    You can claim a discard for a chow
-                    <strong>only from the player on your left</strong>,
-                    immediately before your turn. Claim a pung or exposed kong
-                    from any player. Show the set, then discard. Honours form
-                    pungs or kongs, never chows.
-                  </p>
-                  <p>
-                    A winning claim outranks a pung or kong; those outrank a
-                    chow. Agree how simultaneous wins are resolved before you
-                    begin. The winning tile may be claimed from anyone, even
-                    when it completes a chow.
-                  </p>
-                </div>
-              </details>
-              <details class="step">
-                <summary>
-                  <span class="step-num">04</span>Complete four sets and a pair.
-                </summary>
-                <div class="step-content">
-                  <p>
-                    A standard winning hand has
-                    <strong>four sets plus one pair</strong>: usually 14 tiles,
-                    counting each kong as one set despite its extra physical
-                    tile. Already exposed sets count toward your four.
-                  </p>
-                  <p>
-                    Complete the hand by drawing your own winning tile or
-                    claiming someone’s discard. In your zero-minimum practice
-                    game, a complete chicken hand can win. When you move to
-                    points, it must also meet the table’s minimum, explained
-                    below. Special hands use different shapes; learn those after
-                    this basic pattern.
-                  </p>
-                </div>
-              </details>
-              <details class="step">
-                <summary>
-                  <span class="step-num">05</span>Reveal. Reset. Play again.
-                </summary>
-                <div class="step-content">
-                  <p>
-                    Say “mahjong” when you complete a permitted winning hand.
-                    Reveal your tiles so everyone can check
-                    <strong>four sets and a pair</strong>. In this practice
-                    stage, concentrate on recognising the shape and keeping the
-                    draw-and-discard rhythm.
-                  </p>
-                  <p>
-                    East commonly retains the deal after winning; otherwise the
-                    deal passes to South, and seats advance. After a complete
-                    dealer cycle, the prevailing wind advances from East to
-                    South, then West, then North. Agree rules for drawn hands,
-                    dealer repeats, and session length in advance.
-                  </p>
-                </div>
-              </details>
-            </div>
-            <div class="hand-example">
-              <div class="eyebrow">A chicken-hand example · 0 faan</div>
-              <h3>Four sets. One pair.</h3>
+          <div class="cards">
+            <div class="card">
+              <span class="number">1</span>
+              <h3>Build the walls</h3>
               <p>
-                Mixed suits, three sequences, a simple triplet, and a pair. The
-                shape is complete, without a scoring pattern.
-              </p>
-              <div class="melds">
-                <div class="meld">
-                  <div class="tile-row" data-hand="b1,b2,b3"></div>
-                  <span class="meld-label"><b>Chow</b> · 1–2–3 bamboo</span>
-                </div>
-                <div class="meld">
-                  <div class="tile-row" data-hand="d4,d5,d6"></div>
-                  <span class="meld-label"><b>Chow</b> · 4–5–6 dots</span>
-                </div>
-                <div class="meld">
-                  <div class="tile-row" data-hand="c7,c8,c9"></div>
-                  <span class="meld-label"><b>Chow</b> · 7–8–9 characters</span>
-                </div>
-                <div class="meld">
-                  <div class="tile-row" data-hand="b5,b5,b5"></div>
-                  <span class="meld-label"
-                    ><b>Pung</b> · three 5s of bamboo</span
-                  >
-                </div>
-                <div class="meld pair">
-                  <div class="tile-row" data-hand="ww,ww"></div>
-                  <span class="meld-label"
-                    ><b>Pair</b> · two identical tiles<br />The pair is not a
-                    set.</span
-                  >
-                </div>
-              </div>
-              <div class="hand-footer">
-                <strong>Complete does not always mean eligible.</strong> Assume
-                this is an exposed hand won on a discard, with no flower or
-                other bonuses. It earns 0 faan under the example rules: a win
-                when chicken hands are allowed, but not at a three-faan table.
-              </div>
-            </div>
-          </div>
-          <div class="points-stage" id="playing-for-points">
-            <div class="play-stage">
-              <div class="eyebrow red">Part two / Playing for points · 番</div>
-              <h3>Now make the hand count.</h3>
-              <p>
-                Keep the same draw, discard, and claim rules. Now build a hand
-                that earns enough <strong>faan (番)</strong>, the scoring units
-                often called “points.” You need both a complete hand and the
-                agreed minimum score to declare a win.
+                Shuffle face down. Each player builds a two-tier wall. Join them
+                into a square.
               </p>
             </div>
-            <div class="how-grid">
-              <div class="steps">
-                <details class="step" open>
-                  <summary>
-                    <span class="step-num">01</span>Add the scoring patterns.
-                  </summary>
-                  <div class="step-content">
-                    <p>
-                      Faan reward the <strong>patterns in your hand</strong>,
-                      not the numbers printed on the tiles. A 9 is not worth
-                      nine points. A dragon pung earns 1 faan; a half flush,
-                      which uses one numbered suit plus honours, earns 3.
-                    </p>
-                    <p>
-                      Add patterns that your table allows to combine. The worked
-                      example below earns <strong>3 + 1 = 4 faan</strong>. Do
-                      not count the same pattern twice or assume every bonus can
-                      be combined.
-                    </p>
-                  </div>
-                </details>
-                <details class="step" open>
-                  <summary>
-                    <span class="step-num">02</span>Check the minimum before
-                    calling a win.
-                  </summary>
-                  <div class="step-content">
-                    <p>
-                      Many Hong Kong tables set a
-                      <strong>3-faan minimum</strong>. At that table, a chicken
-                      hand (0 faan) cannot win, and a complete hand with only
-                      one dragon pung (1 faan) is still short. A half flush (3
-                      faan) reaches the minimum.
-                    </p>
-                    <p>
-                      Your table may choose a different minimum, or allow
-                      chicken hands. Agree whether flower and self-draw bonuses
-                      count toward that minimum before starting.
-                    </p>
-                  </div>
-                </details>
-                <details class="step">
-                  <summary>
-                    <span class="step-num">03</span>Turn faan into a payout.
-                  </summary>
-                  <div class="step-content">
-                    <p>
-                      First total the faan, then find that total on your
-                      <strong>agreed payout chart</strong>. Four faan does not
-                      automatically mean four tokens or four dollars. Payment
-                      scales, caps, and who pays vary by table.
-                    </p>
-                    <p>
-                      Agree how self-draw and discard wins are paid, and
-                      practise with tokens. The example here teaches how to
-                      count faan; your shared chart determines the payment.
-                    </p>
-                  </div>
-                </details>
-              </div>
-              <div class="hand-example">
-                <table class="points-reference">
-                  <caption>
-                    A small scoring sheet
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Pattern or set</th>
-                      <th scope="col">Faan</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Chicken hand: no scoring patterns or bonuses</td>
-                      <td>0</td>
-                    </tr>
-                    <tr>
-                      <td>Pung or kong of any dragon</td>
-                      <td>1 each</td>
-                    </tr>
-                    <tr>
-                      <td>Pung or kong of your seat wind</td>
-                      <td>1</td>
-                    </tr>
-                    <tr>
-                      <td>Pung or kong of the prevailing wind</td>
-                      <td>1</td>
-                    </tr>
-                    <tr>
-                      <td>All pungs: four pungs or kongs, plus a pair</td>
-                      <td>3</td>
-                    </tr>
-                    <tr>
-                      <td>Half flush: one numbered suit plus honours</td>
-                      <td>3</td>
-                    </tr>
-                  </tbody>
-                </table>
-                <p style="margin-top: 15px">
-                  These are common examples, not the full scoring system. A
-                  matching seat and prevailing wind earns both bonuses on the
-                  same pung. A wind or dragon pair does not earn a pung bonus.
-                </p>
-              </div>
-            </div>
-            <div class="scoring-box">
-              <div>
-                <div class="eyebrow red" style="margin-bottom: 9px">
-                  A worked example
-                </div>
-                <h3>One hand. Two scoring patterns.</h3>
-              </div>
-              <div>
-                <p>
-                  Three bamboo chows, a red-dragon pung, and an East pair.
-                  <strong
-                    >Half flush: 3 faan. Dragon pung: 1 faan. Total: 4
-                    faan.</strong
-                  >
-                  This clears a three-faan minimum. The East pair adds no
-                  wind-pung faan.
-                </p>
-                <div
-                  class="points-hand"
-                  aria-label="Four-faan hand: three bamboo chows, a red-dragon pung, and an East pair"
-                >
-                  <div class="tile-row" data-hand="b1,b2,b3"></div>
-                  <div class="tile-row" data-hand="b4,b5,b6"></div>
-                  <div class="tile-row" data-hand="b7,b8,b9"></div>
-                  <div class="tile-row" data-hand="dr,dr,dr"></div>
-                  <div class="tile-row" data-hand="we,we"></div>
-                </div>
-                <p>
-                  Compare it with the chicken hand above: both have four sets
-                  and a pair, but only this one meets the example points
-                  minimum. The shape tells you whether the hand is complete; the
-                  faan tell you whether it can win at your table.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="scoring-box">
-            <div>
-              <div class="eyebrow red" style="margin-bottom: 9px">
-                One important table talk
-              </div>
-              <h3>Agree before you play.</h3>
-            </div>
-            <div>
+            <div class="card">
+              <span class="number">2</span>
+              <h3>Choose seats</h3>
               <p>
-                Start with chicken hands allowed while everyone learns. When
-                ready, agree on a minimum faan, a shared scoring sheet, flower
-                bonuses, scoring limits, special hands, and a payout chart. The
-                strategy scenario below uses a three-faan minimum.
+                East, South, West, North, counterclockwise. East deals. Roll
+                dice to choose the wall’s break.
               </p>
-              <div class="score-chips">
-                <span class="score-chip"><b>1 faan</b> Dragon pung / kong</span
-                ><span class="score-chip"
-                  ><b>1 faan each</b> Seat / prevailing wind pung</span
-                ><span class="score-chip"><b>3 faan</b> All pungs</span
-                ><span class="score-chip"><b>3 faan</b> Half flush</span>
-              </div>
+            </div>
+            <div class="card">
+              <span class="number">3</span>
+              <h3>Deal the tiles</h3>
+              <p>
+                East starts with <strong>14</strong> tiles. Everyone else has
+                <strong>13</strong>. East discards first.
+              </p>
             </div>
           </div>
+          <p class="note">
+            With flowers: 144 tiles, 18 stacks of two per wall. Without: 136
+            tiles, 17 stacks.
+          </p>
         </div>
       </section>
-
       <section
-        class="section philosophy"
+        class="slide"
+        id="your-turn"
+        data-slide
+        data-title="Draw one. Let one go."
+        aria-labelledby="title-your-turn"
+      >
+        <div class="slide-inner">
+          <div class="slide-heading">
+            <span class="kicker">Part one · The rhythm</span>
+            <h2 id="title-your-turn" tabindex="-1">Draw one. Let one go.</h2>
+          </div>
+          <div class="callout turn-loop">
+            Draw <span>→</span> Build <span>→</span> Discard
+          </div>
+          <div class="split" style="margin-top: 30px">
+            <ul class="rules-list">
+              <li>Draw from the wall, then discard one tile face up.</li>
+              <li>Play goes East → South → West → North.</li>
+              <li>Keep building four sets and a pair.</li>
+            </ul>
+            <div class="card">
+              <h3>Hand complete?</h3>
+              <p>
+                Say “mahjong” and reveal your tiles. Win by drawing your last
+                tile or claiming a discard.
+              </p>
+            </div>
+          </div>
+          <p class="note">
+            Chicken-hand practice allows 0-faan wins. A points game also
+            requires the table’s minimum faan.
+          </p>
+        </div>
+      </section>
+      <section
+        class="slide"
+        id="calls"
+        data-slide
+        data-title="Three ways to make a set."
+        aria-labelledby="title-calls"
+      >
+        <div class="slide-inner">
+          <div class="slide-heading">
+            <span class="kicker">Part one · Making sets</span>
+            <h2 id="title-calls" tabindex="-1">Three ways to make a set.</h2>
+          </div>
+          <div class="cards">
+            <div class="card claim-card">
+              <h3>Chow · sequence</h3>
+              <div class="tile-row" data-hand="b2,b3,b4"></div>
+              <p>
+                Three consecutive numbers in one suit. Claim only from the
+                player on your left.
+              </p>
+            </div>
+            <div class="card claim-card">
+              <h3>Pung · triplet</h3>
+              <div class="tile-row" data-hand="dr,dr,dr"></div>
+              <p>Three identical tiles. Claim a discard from any player.</p>
+            </div>
+            <div class="card claim-card">
+              <h3>Kong · four alike</h3>
+              <div class="tile-row" data-hand="d2,d2,d2,d2"></div>
+              <p>
+                Declare the four-tile set, then draw a replacement from the
+                back.
+              </p>
+            </div>
+          </div>
+          <details>
+            <summary>What happens after a claim?</summary>
+            <p>
+              An exposed kong can be claimed from any player. Show the claimed
+              set, then discard. A winning claim takes priority, then pung/kong,
+              then chow. A winning tile can come from anyone, even for a
+              sequence. Agree how simultaneous wins are handled.
+            </p>
+            <p>
+              A kong counts as one set, with one extra physical tile. Honours
+              cannot form chows.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section
+        class="slide"
+        id="playing-for-points"
+        data-slide
+        data-title="The shape is step one. The points are step two."
+        aria-labelledby="title-playing-for-points"
+      >
+        <div class="slide-inner">
+          <div class="slide-heading">
+            <span class="kicker">Part two · Points / 番</span>
+            <h2 id="title-playing-for-points" tabindex="-1">
+              The shape is step one.<br />The points are step two.
+            </h2>
+          </div>
+          <div class="split">
+            <div class="stack">
+              <p>
+                <strong>Faan</strong> measure scoring patterns. They are not the
+                numbers printed on tiles.
+              </p>
+              <div class="callout">
+                Our points examples use a common
+                <strong>3-faan minimum.</strong> A chicken hand cannot win at
+                that table.
+              </div>
+            </div>
+            <div class="card score-list" aria-label="Common faan examples">
+              <div class="score-line">
+                <span>Dragon pung or kong</span><strong>1</strong>
+              </div>
+              <div class="score-line">
+                <span>Seat / round wind set</span><strong>1 each</strong>
+              </div>
+              <div class="score-line">
+                <span>All pungs</span><strong>3</strong>
+              </div>
+              <div class="score-line">
+                <span>Half flush</span><strong>3</strong>
+              </div>
+            </div>
+          </div>
+          <details>
+            <summary>Agree on your scoring rules</summary>
+            <p>
+              Half flush means one numbered suit plus honours. All pungs means
+              four triplets or kongs and a pair. Add compatible patterns, then
+              use your agreed payout chart: 4 faan does not automatically mean
+              four dollars.
+            </p>
+            <p>
+              These are examples, not the full scoring system. Agree on the
+              minimum, flower and self-draw bonuses, limits, special hands, and
+              payments before playing.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section
+        class="slide"
+        id="points-example"
+        data-slide
+        data-title="This hand is worth 4 faan."
+        aria-labelledby="title-points-example"
+      >
+        <div class="slide-inner">
+          <div class="slide-heading">
+            <span class="kicker">Part two · A worked example</span>
+            <h2 id="title-points-example" tabindex="-1">
+              This hand is worth 4 faan.
+            </h2>
+          </div>
+          <div class="card hand-card">
+            <div
+              class="hand"
+              aria-label="Four-faan example: bamboo 1 to 9, red-dragon pung, and East pair"
+            >
+              <div class="meld">
+                <div class="tile-row" data-hand="b1,b2,b3"></div>
+                <span class="meld-label">Bamboo</span>
+              </div>
+              <div class="meld">
+                <div class="tile-row" data-hand="b4,b5,b6"></div>
+                <span class="meld-label">Bamboo</span>
+              </div>
+              <div class="meld">
+                <div class="tile-row" data-hand="b7,b8,b9"></div>
+                <span class="meld-label">Bamboo</span>
+              </div>
+              <div class="meld">
+                <div class="tile-row" data-hand="dr,dr,dr"></div>
+                <span class="meld-label">Dragon pung</span>
+              </div>
+              <div class="meld">
+                <div class="tile-row" data-hand="we,we"></div>
+                <span class="meld-label">East pair</span>
+              </div>
+            </div>
+          </div>
+          <div class="score-total">
+            <span>Half flush <em>3</em></span
+            ><span>+</span><span>Dragon <em>1</em></span
+            ><span>=</span><b>4 faan</b>
+          </div>
+          <p class="note">
+            It clears the 3-faan minimum. The East pair adds no wind-pung bonus.
+          </p>
+        </div>
+      </section>
+      <section
+        class="slide"
         id="philosophy"
-        aria-labelledby="philosophy-title"
+        data-slide
+        data-title="Nobody sees the whole picture."
+        aria-labelledby="title-philosophy"
       >
-        <div class="wrap">
-          <div class="section-heading">
+        <div class="slide-inner">
+          <div class="slide-heading">
+            <span class="kicker">Life at the table · The walls</span>
+            <h2 id="title-philosophy" tabindex="-1">
+              Nobody sees the whole picture.
+            </h2>
+          </div>
+          <div class="split">
             <div>
-              <div class="eyebrow">03 / Look a little closer</div>
-              <h2 id="philosophy-title">More than what’s in your hand.</h2>
+              <p>
+                The walls hide what comes next. Each draw reveals a little more.
+              </p>
+              <p class="quote">
+                You can take a thoughtful step without knowing the whole path.
+              </p>
+              <p class="note">
+                The life parallels in these slides are modern reflections, not
+                traditional proverbs.
+              </p>
             </div>
-            <p>
-              There is no single ancient philosophy encoded in mahjong. But its
-              rituals offer a beautiful way to think about living.
-            </p>
+            <div class="wall-art" aria-hidden="true"><span>?</span></div>
           </div>
-          <p class="philosophy-intro">
-            The mechanics below belong to the game. The life lessons are modern
-            reflections, offered as a way of reading the table, rather than
-            claims about what its inventors intended.
-          </p>
-          <div class="philosophy-cards">
-            <article class="philosophy-card">
-              <div class="symbol-illustration" aria-hidden="true">
-                <div class="mini-wall"></div>
-              </div>
-              <div class="card-number">I / THE WALLS</div>
-              <h3>The unknown is shared.</h3>
-              <p>
-                Four walls hold the shuffled tiles. As play unfolds, the walls
-                shrink and new information enters the table. Nobody begins with
-                the whole picture.
-              </p>
-              <div class="reflection">
-                <span>A reflection on life</span>
-                <p>
-                  “You don’t need to see the whole path to make the next
-                  thoughtful move.”
-                </p>
-              </div>
-            </article>
-            <article class="philosophy-card">
-              <div
-                class="symbol-illustration winds"
-                data-hand="we,ws,ww,wn"
-                aria-hidden="true"
-              ></div>
-              <div class="card-number">II / THE WINDS</div>
-              <h3>Context changes value.</h3>
-              <p>
-                East, South, West, and North mark seats and rounds. A wind pung
-                can score because it matches your seat, the prevailing wind, or
-                both. Its value depends on where you are.
-              </p>
-              <div class="reflection">
-                <span>A reflection on life</span>
-                <p>
-                  “The right opportunity in one season may not be right in the
-                  next.”
-                </p>
-              </div>
-            </article>
-            <article class="philosophy-card">
-              <div
-                class="symbol-illustration"
-                data-hand="dr,dg,dw"
-                aria-hidden="true"
-              ></div>
-              <div class="card-number">III / THE HONOURS</div>
-              <h3>Worth needs belonging.</h3>
-              <p>
-                The four winds and three dragons together are the honours.
-                Dragon triplets score; wind triplets need the right context. An
-                isolated honour cannot become a sequence.
-              </p>
-              <div class="reflection">
-                <span>A reflection on life</span>
-                <p>
-                  “Something can be precious and still not belong in the hand
-                  you’re building.”
-                </p>
-              </div>
-            </article>
+        </div>
+      </section>
+      <section
+        class="slide"
+        id="winds"
+        data-slide
+        data-title="Context changes value."
+        aria-labelledby="title-winds"
+      >
+        <div class="slide-inner">
+          <div class="slide-heading">
+            <span class="kicker">Life at the table · The winds</span>
+            <h2 id="title-winds" tabindex="-1">Context changes value.</h2>
           </div>
-          <div class="wind-interlude">
+          <div class="split">
             <div>
-              <h3>Same tile. A different seat.</h3>
               <p>
-                It is an East round. Choose your seat to see what an East pung
-                is worth.
+                An East pung scores differently depending on your seat and the
+                round.
               </p>
+              <p class="quote">
+                An opportunity can be right for one season of life, and wrong
+                for another.
+              </p>
+            </div>
+            <div class="card">
+              <span class="kicker">It is an East round.</span>
               <div
-                class="wind-controls"
+                class="tile-row"
+                data-hand="we,we,we"
+                aria-label="An East pung"
+              ></div>
+              <div
+                class="wind-buttons"
                 role="group"
-                aria-label="Choose your seat wind"
+                aria-label="Choose your seat"
               >
                 <button
-                  class="wind-button"
                   type="button"
-                  aria-label="East seat"
+                  class="wind-button"
                   aria-pressed="true"
                   data-wind="East"
                 >
-                  東</button
+                  East</button
                 ><button
-                  class="wind-button"
                   type="button"
-                  aria-label="South seat"
+                  class="wind-button"
                   aria-pressed="false"
                   data-wind="South"
                 >
-                  南</button
+                  South</button
                 ><button
-                  class="wind-button"
                   type="button"
-                  aria-label="West seat"
+                  class="wind-button"
                   aria-pressed="false"
                   data-wind="West"
                 >
-                  西</button
+                  West</button
                 ><button
-                  class="wind-button"
                   type="button"
-                  aria-label="North seat"
+                  class="wind-button"
                   aria-pressed="false"
                   data-wind="North"
                 >
-                  北
+                  North
                 </button>
               </div>
-            </div>
-            <div class="wind-result" id="wind-result" aria-live="polite">
-              In the <strong>East seat</strong>, an East pung earns
-              <strong>2 faan</strong>: 1 for your seat wind and 1 for the
-              prevailing wind. Same tiles, two reasons they matter.
+              <p
+                class="result"
+                id="wind-result"
+                role="status"
+                aria-atomic="true"
+              >
+                <strong>East seat: 2 faan.</strong><br />1 for your seat + 1 for
+                the round.
+              </p>
             </div>
           </div>
         </div>
       </section>
-
-      <section class="section" id="your-move" aria-labelledby="scenario-title">
-        <div class="wrap">
-          <div class="section-heading">
-            <div>
-              <div class="eyebrow red">
-                04 / A small decision. A bigger lesson.
-              </div>
-              <h2 id="scenario-title">What would you let go?</h2>
-            </div>
-            <p>
-              Good play is not always the biggest win. Sometimes it is knowing
-              what a chance will cost you.
-            </p>
+      <section
+        class="slide"
+        id="honours"
+        data-slide
+        data-title="Precious doesn’t always mean useful."
+        aria-labelledby="title-honours"
+      >
+        <div class="slide-inner">
+          <div class="slide-heading">
+            <span class="kicker">Life at the table · The honours</span>
+            <h2 id="title-honours" tabindex="-1">
+              Precious doesn’t always mean useful.
+            </h2>
           </div>
-          <div class="scenario-layout">
-            <div class="scenario-game">
-              <div class="scenario-top">
-                <span class="round-label">EAST ROUND · YOU ARE SOUTH</span
-                ><span class="remaining">Late hand · 12 live tiles left</span>
-              </div>
-              <div class="opponent">
-                <div
-                  class="tile-row"
-                  data-hand="c6,c7,c8,c9,c9,c9"
-                  aria-label="Opponent’s exposed sets: 6, 7, 8 characters and three 9 characters"
-                ></div>
-                <div class="opponent-label">
-                  <strong>Across the table</strong><br />Two exposed character
-                  sets
-                </div>
-              </div>
+          <div class="split">
+            <div class="card honours-art">
+              <div
+                class="tile-row"
+                data-hand="we,ws,ww,wn"
+                aria-label="The four winds"
+              ></div>
+              <div
+                class="tile-row"
+                data-hand="dr,dg,dw"
+                aria-label="The three dragons"
+              ></div>
+            </div>
+            <div>
               <p>
-                You are ready to win a <strong>half flush</strong>, waiting on a
-                red dragon or an East. You draw a
-                <strong>5 of characters</strong>. Discarding it keeps both
-                waits, but it might help the opponent showing character sets.
+                Winds and dragons are the honours. Matching sets can score; an
+                isolated honour cannot make a sequence.
               </p>
-              <div class="your-hand">
-                <span>Your tiles after drawing</span>
-                <div
-                  class="scenario-hand"
-                  data-hand="b1,b2,b3,b4,b5,b6,b7,b8,b9,dr,dr,we,we,c5"
-                  aria-label="Your fourteen tiles: 1 through 9 bamboo, two red dragons, two East winds, and the drawn 5 of characters"
-                ></div>
-              </div>
-              <div class="hand-key">
-                <span>Bamboo + honours · a 3+ faan plan</span
-                ><span class="danger-key">Outlined tile = your draw</span>
-              </div>
-              <p style="font-size: 10px; margin-top: 16px">
-                A character-heavy opponent is a warning, not proof of their
-                wait. They just discarded an East: a clue for defence, not a
-                guarantee that another East is safe.
+              <p class="quote">
+                Something can have value and still not fit the life you’re
+                building.
               </p>
             </div>
-            <div class="scenario-decisions">
-              <h3 class="choices-title">The next move is yours.</h3>
-              <p class="choices-copy">
-                Choose a discard. Explore the tradeoff.
+          </div>
+        </div>
+      </section>
+      <section
+        class="slide"
+        id="your-move"
+        data-slide
+        data-title="Keep the chance, or protect the downside?"
+        aria-labelledby="title-your-move"
+      >
+        <div class="slide-inner">
+          <div class="slide-heading">
+            <span class="kicker">Your move · Risk and reward</span>
+            <h2 id="title-your-move" tabindex="-1">
+              Keep the chance, or protect the downside?
+            </h2>
+          </div>
+          <div class="scenario">
+            <div class="card">
+              <span class="kicker">East round · Your seat is South</span>
+              <p>
+                You draw <strong>5 characters</strong>. Discard it to stay one
+                tile from a half flush. Your winning tiles are a red dragon or
+                East.
               </p>
               <div
-                class="choices"
-                role="group"
-                aria-label="Choose your strategy"
+                class="hand"
+                style="margin-top: 24px"
+                aria-label="Your hand after drawing: bamboo 1 through 9, two red dragons, two Easts, and 5 characters"
               >
+                <div class="tile-row" data-hand="b1,b2,b3"></div>
+                <div class="tile-row" data-hand="b4,b5,b6"></div>
+                <div class="tile-row" data-hand="b7,b8,b9"></div>
+                <div class="tile-row" data-hand="dr,dr,we,we"></div>
+                <div class="tile-row drawn" data-hand="c5"></div>
+              </div>
+              <p class="note">
+                An opponent has two exposed character sets and just discarded
+                East. Clues, not certainty.
+              </p>
+            </div>
+            <div>
+              <div class="choices" role="group" aria-label="Choose a strategy">
                 <button
-                  class="choice"
                   type="button"
-                  aria-pressed="false"
+                  class="choice"
                   data-choice="push"
-                >
-                  <span class="choice-letter">A</span
-                  ><span class="choice-main"
-                    ><b>Push for the win</b
-                    ><small
-                      >Discard the 5 of characters. Keep your waits.</small
-                    ></span
-                  ><span class="choice-arrow" aria-hidden="true"
-                    >↗</span
-                  ></button
-                ><button
-                  class="choice"
-                  type="button"
                   aria-pressed="false"
+                >
+                  A · Discard 5 characters</button
+                ><button
+                  type="button"
+                  class="choice"
                   data-choice="defend"
-                >
-                  <span class="choice-letter">B</span
-                  ><span class="choice-main"
-                    ><b>Protect what you have</b
-                    ><small
-                      >Discard an East. Step away from a ready hand.</small
-                    ></span
-                  ><span class="choice-arrow" aria-hidden="true"
-                    >↗</span
-                  ></button
-                ><button
-                  class="choice"
-                  type="button"
                   aria-pressed="false"
-                  data-choice="read"
                 >
-                  <span class="choice-letter">C</span
-                  ><span class="choice-main"
-                    ><b>Read the table first</b
-                    ><small
-                      >Check visible tiles before choosing A or B.</small
-                    ></span
-                  ><span class="choice-arrow" aria-hidden="true">↗</span>
+                  B · Discard East</button
+                ><button
+                  type="button"
+                  class="choice"
+                  data-choice="read"
+                  aria-pressed="false"
+                >
+                  C · Read the table first
                 </button>
               </div>
               <div
-                class="scenario-result"
+                class="result"
                 id="scenario-result"
                 role="status"
                 aria-atomic="true"
               >
-                <div class="eyebrow">There is no fortune-telling here.</div>
-                <p class="result-placeholder">
-                  You can make a good decision and still draw an unlucky tile.
-                </p>
-                <p style="margin-top: 12px">
-                  Choose a move to see its promise, its price, and its parallel
-                  in life.
+                <h3>What would you choose?</h3>
+                <p>
+                  Tap a move to explore the tradeoff and its parallel in life.
                 </p>
               </div>
             </div>
           </div>
-          <div class="scenario-lesson">
-            <span class="lesson-icon" aria-hidden="true">↔</span>
-            <p>
-              <strong
-                >Judge the choice by what you knew, not only by what
-                happened.</strong
-              >
-              Taking a new job, starting something of your own, or leaving a
-              familiar path all involve incomplete information. Weigh the
-              upside, the downside you can afford, and what you would learn.
-              Then make room for chance.
-            </p>
-          </div>
         </div>
       </section>
-
-      <section class="closing" aria-labelledby="closing-title">
-        <div class="closing-tile" data-hand="dg" aria-hidden="true"></div>
-        <div class="eyebrow">The real lesson is at the table</div>
-        <h2 id="closing-title">
-          Play the hand you have.<br /><em>Stay open to what comes next.</em>
-        </h2>
-        <p>
-          You will not control every draw. You can practise attention, adapt
-          your plans, and enjoy the people beside you. Find three friends. Let
-          the tiles do the talking.
-        </p>
-        <div class="table-checklist">
-          <span>Agree on a scoring sheet</span
-          ><span>Start with practice tokens</span
-          ><span>Let beginners ask questions</span>
+      <section
+        class="slide final"
+        id="takeaway"
+        data-slide
+        data-title="You choose the move. You don’t choose the draw."
+        aria-labelledby="title-takeaway"
+      >
+        <div class="slide-inner">
+          <div class="slide-heading">
+            <span class="kicker">Take it into life</span>
+            <h2 id="title-takeaway" tabindex="-1">
+              You choose the move.<br />You don’t choose the draw.
+            </h2>
+          </div>
+          <div class="tile-row" data-hand="b1,dr,we" aria-hidden="true"></div>
+          <p class="quote">
+            Weigh the upside. Know what you can afford to lose. Leave room for
+            luck.
+          </p>
+          <p>
+            Start with chicken hands. Add points when you’re ready.<br />Find
+            three friends, and enjoy the table.
+          </p>
+          <a class="button" href="#welcome">
+            Start again <span aria-hidden="true">↺</span>
+          </a>
+          <details>
+            <summary>Rules, sources, and a little context</summary>
+            <p>
+              This is a beginner’s guide to Hong Kong Old Style mahjong.
+              Practice allows 0-faan chicken hands; the points example and
+              scenario use a 3-faan minimum. House rules vary.
+            </p>
+            <ul>
+              <li>
+                <a
+                  href="https://www.mahjonggame.hk/learn/hk-mahjong/rules"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Hong Kong mahjong rules</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.mahjonggame.hk/learn/hk-mahjong/scoring"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Scoring reference</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://global.oup.com/academic/product/mahjong-9780190081799"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Annelise Heinz’s Mahjong</a
+                >
+                · Cultural history
+              </li>
+            </ul>
+            <p>
+              The life parallels are original modern interpretations, not
+              historical claims about the game’s purpose.
+            </p>
+          </details>
         </div>
-        <a href="#how-to-play" class="button"
-          >Back to the basics <span aria-hidden="true">↑</span></a
-        >
       </section>
     </main>
-    <div class="wrap">
-      <details class="sources">
-        <summary>Rules, reading &amp; a note on interpretation</summary>
-        <div class="source-content">
-          <p>
-            This is an introduction to <strong>Hong Kong Old Style</strong>, not
-            a complete tournament rulebook. The chicken-hand practice stage
-            allows zero-faan wins; the points examples and strategy scenario use
-            a three-faan minimum, half flush at 3, all pungs at 3, dragon pungs
-            at 1, and seat/prevailing wind pungs at 1 each. Flowers, concealed
-            hands, self-draw, limits, and payments need a table agreement. No
-            numerical risk probabilities are implied by the scenario.
-          </p>
-          <ul>
-            <li>
-              <a
-                href="https://www.mahjonggame.hk/learn/hk-mahjong/rules"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Hong Kong mahjong rules</a
-              >
-              · Setup, turns, claims, and common scoring.
-            </li>
-            <li>
-              <a
-                href="https://www.mahjonggame.hk/learn/hk-mahjong/scoring"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Hong Kong scoring chart</a
-              >
-              · Use as a starting point for your table’s scoring sheet.
-            </li>
-            <li>
-              <a
-                href="https://global.oup.com/academic/product/mahjong-9780190081799"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Mahjong: A Chinese Game and the Making of Modern American
-                Culture, by Annelise Heinz</a
-              >
-              · Further reading on the game’s social and cultural history.
-            </li>
-          </ul>
-          <p>
-            The game developed in China in the nineteenth century and has many
-            regional traditions. Walls, winds, and honours are real game
-            elements; the quotations and life parallels on this page are
-            original contemporary reflections. They are not traditional
-            proverbs, a universal Chinese philosophy, or evidence that mahjong
-            was designed to teach these lessons.
-          </p>
+    <footer id="deck-controls" hidden>
+      <div class="controls">
+        <button
+          type="button"
+          class="button secondary"
+          id="previous"
+          aria-label="Previous slide"
+        >
+          ← Back
+        </button>
+        <div class="slide-count">
+          <span
+            id="slide-count"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            >1 / 13</span
+          ><span class="keyboard-tip">Use ← → to move</span>
         </div>
-      </details>
-      <footer>
-        <div class="footer-inner">
-          <span class="footer-brand"
-            >The Four Winds
-            <span
-              aria-hidden="true"
-              style="color: var(--red); font-size: 15px; margin-left: 6px"
-              >四風</span
-            ></span
-          >
-          <p>A guide to Hong Kong mahjong &amp; the art of paying attention.</p>
-          <a href="#">Back to top <span aria-hidden="true">↑</span></a>
-        </div>
-      </footer>
-    </div>
+        <button type="button" class="button" id="next" aria-label="Next slide">
+          Next →
+        </button>
+      </div>
+      <progress
+        id="slide-progress"
+        max="13"
+        value="1"
+        aria-label="Slide progress"
+      ></progress>
+    </footer>
     <script>
       (() => {
         "use strict";
@@ -3196,6 +1948,7 @@
           }
           return face;
         }
+
         document
           .querySelectorAll("[data-hand]")
           .forEach((row) =>
@@ -3203,236 +1956,181 @@
               .split(",")
               .forEach((code) => row.append(tile(code))),
           );
-        document.querySelectorAll(".wall").forEach((wall) => {
-          for (let i = 0; i < 13; i++) {
-            const t = document.createElement("span");
-            t.className = "wall-tile";
-            wall.append(t);
-          }
+        const slides = Array.from(document.querySelectorAll("[data-slide]"));
+        const main = document.getElementById("main");
+        const jump = document.getElementById("slide-jump");
+        const previous = document.getElementById("previous");
+        const next = document.getElementById("next");
+        const count = document.getElementById("slide-count");
+        const progress = document.getElementById("slide-progress");
+        let current = 0;
+        slides.forEach((slide, index) => {
+          const option = document.createElement("option");
+          option.value = slide.id;
+          option.textContent = `${index + 1}. ${slide.dataset.title}`;
+          jump.append(option);
         });
-        ["b1", "dr", "we"].forEach((code) =>
-          document.getElementById("hero-tiles").append(tile(code)),
-        );
-        ["d3", "c6"].forEach((code) =>
-          document.getElementById("hero-discards").append(tile(code)),
-        );
-        const gallery = document.getElementById("tile-gallery");
-        const detail = document.getElementById("tile-detail");
-        const groupData = {
-          suits: [
-            ["Dots · 筒", "d", 9],
-            ["Bamboo · 索", "b", 9],
-            ["Characters · 萬", "c", 9],
-          ],
-          honours: [
-            ["The four winds · 風", ["we", "ws", "ww", "wn"]],
-            ["The three dragons · 三元", ["dr", "dg", "dw"]],
-          ],
-          flowers: [
-            ["The flowers · 花", ["f1", "f2", "f3", "f4"]],
-            ["The seasons · 季", ["s1", "s2", "s3", "s4"]],
-          ],
+        const aliases = {
+          "how-to-play": "chicken-hand",
+          "game-title": "chicken-hand",
+          "hero-title": "welcome",
+          "slide-title": "welcome",
         };
-        let family = "suits";
-        function describe(code) {
-          let eyebrow, title, body, note;
-          if (/^[dbc]\d$/.test(code)) {
-            const suit = names[code[0]];
-            eyebrow = "The numbered suits";
-            title = `${code[1]} of ${suit}`;
-            body =
-              code[0] === "b"
-                ? "Bamboo tiles, also called sticks, run from 1 to 9. The 1 is often a bird, a little surprise among the stems."
-                : code[0] === "d"
-                  ? "Dots, also called circles, run from 1 to 9. Recognise their arrangements, and sequences become easier to spot."
-                  : "Character tiles run from 1 to 9. The upper character is the number; 萬 below means ten thousand, echoing the suit’s money-related imagery.";
-            note =
-              "Four copies of each tile. Make a sequence within one suit, or collect identical tiles for a pung or kong.";
-          } else if (/^w/.test(code)) {
-            eyebrow = "An honour tile";
-            title = names[code];
-            body =
-              "The winds are East (東), South (南), West (西), and North (北). They mark your seat and the prevailing round, as well as appearing in your hand.";
-            note =
-              "A pung or kong of your seat wind earns 1 faan; the prevailing wind earns 1 too. If they match, the same set earns both. Winds cannot make sequences.";
-          } else if (/^d/.test(code)) {
-            eyebrow = "An honour tile";
-            title = names[code][0].toUpperCase() + names[code].slice(1);
-            body =
-              code === "dr"
-                ? "The red dragon carries 中, meaning centre or middle. Its English “dragon” name does not make it a picture of a dragon."
-                : code === "dg"
-                  ? "The green dragon carries 發, a character associated with prosperity. It is a familiar symbol of good fortune, but luck still needs a complete hand."
-                  : "The white dragon may have a blue frame or a completely blank face, depending on the set. An empty-looking tile still has a full place in the game.";
-            note =
-              "A pung or kong of any dragon earns 1 faan in the example rules. A lone dragon or a pair does not earn that bonus. No honour sequences.";
-          } else {
-            eyebrow = "A bonus tile";
-            title = names[code];
-            body = /^f/.test(code)
-              ? "Plum, orchid, chrysanthemum, and bamboo are the Four Gentlemen in Chinese art. Their cultural associations include resilience and integrity; the game does not assign them one universal life lesson."
-              : "Spring, summer, autumn, and winter bring the cycle of the year to the table. There is just one of each season, rather than four identical copies.";
-            note =
-              "Expose it and take a replacement from the back of the wall. It stays outside your 14-tile hand. Flower bonuses and whether they count toward the minimum depend on the table.";
-          }
-          detail.innerHTML = `<div class="eyebrow">${eyebrow}</div><h3>${title}</h3><p>${body}</p><p class="mini-note">${note}</p>`;
+        function routeIndex() {
+          const hash = location.hash.slice(1);
+          const id = aliases[hash] || hash;
+          const index = slides.findIndex((slide) => slide.id === id);
+          return index < 0 ? 0 : index;
         }
-        function renderFamily(next) {
-          family = next;
-          gallery.replaceChildren();
-          document.querySelectorAll("[data-family]").forEach((button) => {
-            const active = button.dataset.family === family;
-            button.setAttribute("aria-selected", String(active));
-            button.tabIndex = active ? 0 : -1;
+        function show(index, focus = true, updateUrl = true) {
+          current = Math.max(0, Math.min(slides.length - 1, index));
+          slides.forEach((slide, i) => {
+            slide.hidden = i !== current;
           });
-          document
-            .getElementById("tile-panel")
-            .setAttribute("aria-labelledby", `tab-${family}`);
-          let first;
-          groupData[family].forEach(([label, codes, count]) => {
-            if (typeof codes === "string")
-              codes = Array.from({ length: count }, (_, i) => codes + (i + 1));
-            const group = document.createElement("div");
-            group.className = "gallery-group";
-            const heading = document.createElement("div");
-            heading.className = "gallery-label";
-            heading.textContent = label;
-            const row = document.createElement("div");
-            row.className = "tile-row";
-            row.setAttribute("role", "group");
-            row.setAttribute("aria-label", label.split(" · ")[0]);
-            codes.forEach((code) => {
-              if (!first) first = code;
-              const button = document.createElement("button");
-              button.type = "button";
-              button.className = "tile-button";
-              button.dataset.tile = code;
-              button.setAttribute(
-                "aria-label",
-                `Learn about ${tileName(code)}`,
-              );
-              button.setAttribute("aria-pressed", String(code === first));
-              const face = tile(code);
-              face.setAttribute("aria-hidden", "true");
-              button.append(face);
-              button.addEventListener("click", () => {
-                gallery
-                  .querySelectorAll("button")
-                  .forEach((b) =>
-                    b.setAttribute("aria-pressed", String(b === button)),
-                  );
-                describe(code);
-              });
-              row.append(button);
-            });
-            group.append(heading, row);
-            gallery.append(group);
-          });
-          describe(first);
+          const slide = slides[current];
+          jump.value = slide.id;
+          previous.disabled = current === 0;
+          next.disabled = current === slides.length - 1;
+          count.textContent = `${current + 1} / ${slides.length}`;
+          progress.max = slides.length;
+          progress.value = current + 1;
+          document.title = `${slide.dataset.title} · The Four Winds`;
+          if (updateUrl && location.hash !== `#${slide.id}`)
+            history.pushState(null, "", `#${slide.id}`);
+          main.scrollTop = 0;
+          if (focus)
+            slide.querySelector("h1,h2").focus({ preventScroll: true });
         }
+        previous.addEventListener("click", () => show(current - 1));
+        document.querySelector(".skip").addEventListener("click", (event) => {
+          event.preventDefault();
+          slides[current].querySelector("h1,h2").focus({ preventScroll: true });
+          main.scrollTop = 0;
+        });
+        next.addEventListener("click", () => show(current + 1));
+        jump.addEventListener("change", () =>
+          show(slides.findIndex((slide) => slide.id === jump.value)),
+        );
+        document
+          .querySelectorAll("[data-go]")
+          .forEach((button) =>
+            button.addEventListener("click", () =>
+              show(slides.findIndex((slide) => slide.id === button.dataset.go)),
+            ),
+          );
+        window.addEventListener("hashchange", () =>
+          show(routeIndex(), true, false),
+        );
+        window.addEventListener("popstate", () =>
+          show(routeIndex(), true, false),
+        );
+        document.addEventListener("keydown", (event) => {
+          if (
+            event.defaultPrevented ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.target.closest(
+              'button,select,input,textarea,a,summary,[contenteditable="true"]',
+            )
+          )
+            return;
+          let destination;
+          if (event.key === "ArrowRight" || event.key === "PageDown")
+            destination = current + 1;
+          else if (event.key === "ArrowLeft" || event.key === "PageUp")
+            destination = current - 1;
+          else if (event.key === "Home") destination = 0;
+          else if (event.key === "End") destination = slides.length - 1;
+          else return;
+          event.preventDefault();
+          show(destination);
+        });
         const tabs = Array.from(document.querySelectorAll("[data-family]"));
+        function family(name) {
+          tabs.forEach((tab) => {
+            const active = tab.dataset.family === name;
+            tab.setAttribute("aria-selected", String(active));
+            tab.tabIndex = active ? 0 : -1;
+            const panel = document.getElementById(
+              `panel-${tab.dataset.family}`,
+            );
+            panel.hidden = !active;
+            panel.setAttribute("role", "tabpanel");
+            panel.setAttribute("aria-labelledby", tab.id);
+            panel.tabIndex = 0;
+          });
+        }
         tabs.forEach((tab, index) => {
-          tab.addEventListener("click", () => renderFamily(tab.dataset.family));
+          tab.addEventListener("click", () => family(tab.dataset.family));
           tab.addEventListener("keydown", (event) => {
-            let next;
-            if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+            let target;
+            if (event.key === "ArrowRight") target = (index + 1) % tabs.length;
             else if (event.key === "ArrowLeft")
-              next = (index + tabs.length - 1) % tabs.length;
-            else if (event.key === "Home") next = 0;
-            else if (event.key === "End") next = tabs.length - 1;
+              target = (index + tabs.length - 1) % tabs.length;
+            else if (event.key === "Home") target = 0;
+            else if (event.key === "End") target = tabs.length - 1;
             else return;
             event.preventDefault();
-            renderFamily(tabs[next].dataset.family);
-            tabs[next].focus();
+            family(tabs[target].dataset.family);
+            tabs[target].focus();
           });
         });
-        renderFamily("suits");
+        family("suits");
         document.querySelectorAll("[data-wind]").forEach((button) =>
           button.addEventListener("click", () => {
             document
               .querySelectorAll("[data-wind]")
-              .forEach((b) =>
-                b.setAttribute("aria-pressed", String(b === button)),
+              .forEach((other) =>
+                other.setAttribute("aria-pressed", String(other === button)),
               );
             const seat = button.dataset.wind;
             document.getElementById("wind-result").innerHTML =
               seat === "East"
-                ? "In the <strong>East seat</strong>, an East pung earns <strong>2 faan</strong>: 1 for your seat wind and 1 for the prevailing wind. Same tiles, two reasons they matter."
-                : `In the <strong>${seat} seat</strong>, an East pung earns <strong>1 faan</strong> for the prevailing wind. Your own ${seat} pung would earn 1 for your seat. Same East tiles, a different context.`;
+                ? "<strong>East seat: 2 faan.</strong><br>1 for your seat + 1 for the round."
+                : `<strong>${seat} seat: 1 faan.</strong><br>East matches the round, but not your seat.`;
           }),
         );
         const responses = {
-          push: {
-            eyebrow: "A / Accept a calculated risk",
-            title: "A chance is not a promise.",
-            body: "Discarding the 5 of characters leaves a ready half flush: a red dragon or an East completes it. That preserves a real opportunity, but the 5 could also complete an opponent’s hand. Their exposed tiles do not tell you for sure.",
-            life: "<strong>In life:</strong> taking the new role can be sensible when the upside matters and you can absorb the downside. Courage includes understanding what you are risking.",
-          },
-          defend: {
-            eyebrow: "B / Put a boundary on the downside",
-            title: "Sometimes restraint is the move.",
-            body: "The opponent’s recent East discard suggests they may not need another. That is a defensive clue, not a safety rule: they can still legally claim an East to win in Hong Kong mahjong. You sacrifice your ready half flush, and the off-suit 5 still needs a plan.",
-            life: "<strong>In life:</strong> keeping a financial cushion or delaying a commitment protects your ability to choose again. Caution has a cost too: the opportunity you give up.",
-          },
-          read: {
-            eyebrow: "C / Improve the decision before taking it",
-            title: "Attention is part of strategy.",
-            body: "Count visible red dragons and East winds to see how many of your winning tiles remain unaccounted for. Then inspect discards and exposed sets. Fewer available winning tiles weakens the case for pushing. No visible clue reveals the wall or hidden hands with certainty. You must still choose a discard.",
-            life: "<strong>In life:</strong> ask the useful question before making the leap. Research can change a decision; endless research can also become a way to avoid one.",
-          },
+          push: [
+            "Keep the chance.",
+            "Discarding 5 characters keeps your red-dragon and East waits. It could also help an opponent win.",
+            "<strong>In life:</strong> take the promising job when the upside matters and you can afford the downside.",
+          ],
+          defend: [
+            "Give something up to protect yourself.",
+            "East may be less risky because the opponent just discarded it, but it is not guaranteed safe. You give up your ready hand.",
+            "<strong>In life:</strong> keeping a financial cushion preserves choices, at the cost of an opportunity.",
+          ],
+          read: [
+            "Make the next choice better informed.",
+            "Count visible red dragons and Easts. Check discards and exposed sets, then choose a discard. You still cannot see hidden hands.",
+            "<strong>In life:</strong> research can change your decision. It cannot remove all uncertainty.",
+          ],
         };
         document.querySelectorAll("[data-choice]").forEach((button) =>
           button.addEventListener("click", () => {
             document
               .querySelectorAll("[data-choice]")
-              .forEach((b) =>
-                b.setAttribute("aria-pressed", String(b === button)),
+              .forEach((other) =>
+                other.setAttribute("aria-pressed", String(other === button)),
               );
-            const result = responses[button.dataset.choice];
+            const [title, body, life] = responses[button.dataset.choice];
             document.getElementById("scenario-result").innerHTML =
-              `<div class="eyebrow">${result.eyebrow}</div><h3>${result.title}</h3><p>${result.body}</p><p>${result.life}</p>`;
+              `<h3>${title}</h3><p>${body}</p><p>${life}</p>`;
           }),
         );
-        const progress = document.querySelector(".reading-progress");
-        let ticking = false;
-        function updateProgress() {
-          const total =
-            document.documentElement.scrollHeight - window.innerHeight;
-          progress.style.width = `${total > 0 ? Math.min(100, (window.scrollY / total) * 100) : 0}%`;
-          ticking = false;
-        }
-        window.addEventListener(
-          "scroll",
-          () => {
-            if (!ticking) {
-              requestAnimationFrame(updateProgress);
-              ticking = true;
-            }
-          },
-          { passive: true },
-        );
-        window.addEventListener("resize", updateProgress);
-        updateProgress();
-        if ("IntersectionObserver" in window) {
-          const navLinks = Array.from(document.querySelectorAll("nav a"));
-          const observer = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  navLinks.forEach((link) => {
-                    if (link.hash === `#${entry.target.id}`)
-                      link.setAttribute("aria-current", "location");
-                    else link.removeAttribute("aria-current");
-                  });
-                }
-              });
-            },
-            { rootMargin: "-15% 0px -60% 0px", threshold: 0 },
-          );
-          navLinks.forEach((link) =>
-            observer.observe(document.querySelector(link.hash)),
-          );
-        }
+        document.body.classList.add("deck");
+        [
+          "jump-controls",
+          "deck-controls",
+          "start-control",
+          "family-tabs",
+        ].forEach((id) => {
+          document.getElementById(id).hidden = false;
+        });
+        show(routeIndex(), false, false);
       })();
     </script>
   </body>
