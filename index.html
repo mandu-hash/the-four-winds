@@ -365,7 +365,7 @@
       }
       .wall-table {
         display: block;
-        width: min(100%, 470px);
+        width: min(100%, 390px);
         height: auto;
         margin: auto;
       }
@@ -391,10 +391,6 @@
       }
       .wall-legend .back-end::before {
         background: #bfdcea;
-      }
-      .wall-caption {
-        margin-top: 18px;
-        font-size: 18px;
       }
       .family-groups h3 {
         margin-bottom: 22px;
@@ -485,6 +481,9 @@
       .wall-art span {
         font-size: 72px;
         color: var(--green);
+      }
+      .wall-break-steps {
+        font-size: 20px;
       }
       .wall-break-steps li + li {
         margin-top: 8px;
@@ -1491,7 +1490,8 @@
                 <li>
                   <strong>Share in turn.</strong> East takes four tiles, then
                   South, West, North. Repeat until everyone has 12, then finish:
-                  East 14, others 13.
+                  East 14, others 13. When a wall runs out, continue into the
+                  next.
                 </li>
               </ol>
             </div>
@@ -1648,14 +1648,14 @@
                 <span>Normal draws</span><span class="deal">First four</span
                 ><span class="back-end">Back end</span>
               </div>
-              <p class="wall-caption">
-                When one side runs out, continue into the next wall. The four
-                walls form one supply.
-              </p>
             </div>
           </div>
           <details>
             <summary>The last tiles, colours, and counting the break</summary>
+            <p>
+              When one side runs out, continue into the next wall. The four
+              walls form one supply.
+            </p>
             <p>
               The colours here are teaching guides, not special tile types. Real
               tile backs usually match so you cannot identify a hidden tile.
