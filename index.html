@@ -331,8 +331,17 @@
       .family-groups.two {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+      #tiles .slide-heading {
+        margin-bottom: 24px;
+      }
       .family-panel > p {
         margin-top: 22px;
+      }
+      .family-panel > .note {
+        max-width: none;
+      }
+      .family-panel > details {
+        margin-top: 8px;
       }
       .family-groups .tile-row {
         gap: 12px;
@@ -1206,12 +1215,8 @@
       >
         <div class="slide-inner">
           <div class="slide-heading">
-            <span class="kicker">The basics</span>
+            <span class="kicker">Money · directions · imagery</span>
             <h2 id="title-tiles" tabindex="-1">Meet the tiles.</h2>
-            <p class="note">
-              Three numbered suits, honours and bonus tiles: money, directions
-              and traditional imagery.
-            </p>
           </div>
           <div
             class="tabs"
