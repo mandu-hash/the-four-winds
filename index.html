@@ -2067,38 +2067,45 @@
         class="slide"
         id="your-move"
         data-slide
-        data-title="Keep the chance, or protect the downside?"
+        data-title="One hand. Three directions."
         aria-labelledby="title-your-move"
       >
         <div class="slide-inner">
           <div class="slide-heading">
             <span class="kicker">Your move · Risk and reward</span>
             <h2 id="title-your-move" tabindex="-1">
-              Keep the chance, or protect the downside?
+              One hand. Three directions.
             </h2>
           </div>
           <div class="scenario">
             <div class="card">
-              <span class="kicker">East round · Your seat is South</span>
+              <span class="kicker"
+                >East round · East seat · 3-faan minimum</span
+              >
               <p>
-                You draw <strong>5 characters</strong>. Discard it to stay one
-                tile from a half flush. Your winning tiles are a red dragon or
-                East.
+                You draw <strong>East</strong>. Which tile do you release, and
+                which future do you keep?
               </p>
+              <p class="note">Already exposed · three pungs</p>
               <div
                 class="hand"
-                style="margin-top: 24px"
-                aria-label="Your hand after drawing: bamboo 1 through 9, two red dragons, two Easts, and 5 characters"
+                aria-label="Exposed pungs: three 2 bamboo, three 7 bamboo, and three red dragons"
               >
-                <div class="tile-row" data-hand="b1,b2,b3"></div>
-                <div class="tile-row" data-hand="b4,b5,b6"></div>
-                <div class="tile-row" data-hand="b7,b8,b9"></div>
-                <div class="tile-row" data-hand="dr,dr,we,we"></div>
-                <div class="tile-row drawn" data-hand="c5"></div>
+                <div class="tile-row" data-hand="b2,b2,b2"></div>
+                <div class="tile-row" data-hand="b7,b7,b7"></div>
+                <div class="tile-row" data-hand="dr,dr,dr"></div>
+              </div>
+              <p class="note">In your hand · East is the new tile</p>
+              <div
+                class="hand"
+                aria-label="Concealed tiles after drawing: 4 and 5 bamboo, two 6 dots, and East"
+              >
+                <div class="tile-row" data-hand="b4,b5"></div>
+                <div class="tile-row" data-hand="d6,d6"></div>
+                <div class="tile-row drawn" data-hand="we"></div>
               </div>
               <p class="note">
-                An opponent has two exposed character sets and just discarded
-                East. Clues, not certainty.
+                Red-dragon pung: 1 faan. An East pung would add 2: seat + round.
               </p>
             </div>
             <div>
@@ -2106,24 +2113,24 @@
                 <button
                   type="button"
                   class="choice"
-                  data-choice="push"
+                  data-choice="pungs"
                   aria-pressed="false"
                 >
-                  A · Discard 5 characters</button
+                  A · All pungs<br />Discard East</button
                 ><button
                   type="button"
                   class="choice"
-                  data-choice="defend"
+                  data-choice="flush"
                   aria-pressed="false"
                 >
-                  B · Discard East</button
+                  B · Half flush<br />Discard 6 dots</button
                 ><button
                   type="button"
                   class="choice"
-                  data-choice="aspire"
+                  data-choice="honour"
                   aria-pressed="false"
                 >
-                  C · Chase a full flush
+                  C · Keep East<br />Discard 5 bamboo
                 </button>
               </div>
               <div
@@ -2134,16 +2141,43 @@
               >
                 <h3>What would you choose?</h3>
                 <p>
-                  Take the chance, protect yourself, or hold out for more? Tap a
-                  move to see its cost and a life parallel.
+                  Keep the pair, commit to one suit, or make room for a scoring
+                  honour? Tap a discard to explore the tradeoff.
                 </p>
               </div>
             </div>
           </div>
           <p class="note">
-            A bigger reward can cost time. Caution can cost opportunity. Choose
-            for your resources, your priorities, and the tiles still available.
+            All pungs and half flush can overlap. Keeping an honour only earns
+            its bonus when you complete the pung.
           </p>
+          <details>
+            <summary>Three possible finishes, and a scoring trap</summary>
+            <p>
+              <strong>A · All pungs:</strong> discard East, then draw two more 5
+              bamboo and release 4 bamboo. Four pungs + the dots pair score 3
+              for all pungs + 1 for the dragon = <strong>4 faan</strong>.
+            </p>
+            <p>
+              <strong>B · Half flush:</strong> discard one 6 dots now, and the
+              other later. Draw East plus 3 or 6 bamboo: the East pair and a
+              bamboo chow complete one suit plus honours. Half flush 3 + dragon
+              1 = <strong>4 faan</strong>. The East pair adds no wind bonus.
+            </p>
+            <p>
+              <strong>C · Keep East:</strong> discard 5 bamboo, then draw two
+              more Easts and release 4 bamboo. The East pung scores 2, plus the
+              dragon’s 1 and all pungs’ 3 = <strong>6 faan</strong>. You give up
+              the 4–5 bamboo connection to pursue the higher reward.
+            </p>
+            <p>
+              After A, a 3 or 6 bamboo would complete the shape with a chow, but
+              score only the dragon’s 1 faan, below the minimum. None of these
+              discards leaves a qualifying one-tile win. These are example
+              routes, not predictions; ignore flowers and other extra bonuses.
+              No opponent-safety information is given.
+            </p>
+          </details>
         </div>
       </section>
       <section
@@ -3058,23 +3092,23 @@
           }),
         );
         const responses = {
-          push: [
-            "A · Take a considered risk.",
-            "Discard 5 characters. Keep your red-dragon and East waits for a 4-faan half flush. That discard could also let the opponent win.",
-            "<strong>Work:</strong> a promising job may be worth taking before the perfect one appears. Choose an upside whose downside you can afford.",
-            "Outcome bias: a win does not prove the choice was sound; a loss does not prove it was wrong.",
+          pungs: [
+            "A · Build all pungs · 4 faan.",
+            "Discard East. Keep the dots pair and aim for a fourth pung. Two more 5 bamboo would work, releasing 4 bamboo. You give up East’s potential bonus.",
+            "<strong>Work:</strong> build on strengths already working. Specialising can create value while narrowing other paths.",
+            "Commitment check: are the copies you need still available, or are you forcing the original plan?",
           ],
-          defend: [
-            "B · Protect what matters.",
-            "Discard East. Their recent East discard is a clue, not guaranteed safety. You give up your ready hand to reduce the suspected danger.",
-            "<strong>Relationships:</strong> stepping back or setting a boundary can protect your wellbeing, even when it means giving up a possibility.",
-            "Loss-aversion check: is the downside too costly, or does any possible loss feel unacceptable?",
+          flush: [
+            "B · Commit to a half flush · 4 faan.",
+            "Discard one 6 dots, then the other later. Keep 4–5 bamboo and East: a 3 or 6 bamboo plus another East can finish the hand. You sacrifice a useful pair.",
+            "<strong>Relationships:</strong> two good possibilities can pull in different directions. Choosing one future can mean releasing another.",
+            "Opportunity-cost check: does the new direction justify what you must let go? Half flush means one suit plus honours.",
           ],
-          aspire: [
-            "C · A bigger dream, a longer road.",
-            "Start by discarding a red dragon. A pure bamboo full flush is worth 7 faan here, but you must replace all honours and 5 characters. You lose readiness and need several useful draws.",
-            "<strong>Growing up:</strong> ambition can mean passing up progress today for a bigger goal. Set a deadline and a backup plan; more potential does not guarantee a better outcome.",
-            "Sunk-cost check: judge the hand from here, not by how much you have already invested.",
+          honour: [
+            "C · Back the scoring honour · 6 faan.",
+            "Discard 5 bamboo. Keep East and the dots pair. Two more Easts, releasing 4 bamboo, would make an East pung: 2 faan + dragon 1 + all pungs 3 = 6. You break the useful 4–5 connection.",
+            "<strong>Growing up:</strong> hold onto something meaningful, but decide how much flexibility you can afford to spend on it.",
+            "Value check: a lone East scores no wind bonus. This route needs two more Easts, not just hope that an honour will pay off.",
           ],
         };
         document.querySelectorAll("[data-choice]").forEach((button) =>
