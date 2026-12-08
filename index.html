@@ -1815,85 +1815,96 @@
       </section>
       <section
         class="slide"
-        id="your-move"
+        id="discard-practice"
         data-slide
-        data-title="Keep the chance, or protect the downside?"
-        aria-labelledby="title-your-move"
+        data-title="What would you discard?"
+        aria-labelledby="title-discard-practice"
       >
         <div class="slide-inner">
           <div class="slide-heading">
-            <span class="kicker">Your move · Risk and reward</span>
-            <h2 id="title-your-move" tabindex="-1">
-              Keep the chance, or protect the downside?
+            <span class="kicker">Part one · Try a hand</span>
+            <h2 id="title-discard-practice" tabindex="-1">
+              What would you discard?
             </h2>
           </div>
           <div class="scenario">
             <div class="card">
-              <span class="kicker">East round · Your seat is South</span>
+              <span class="kicker"
+                >Chicken-hand practice · 0-faan wins allowed</span
+              >
               <p>
-                You draw <strong>5 characters</strong>. Discard it to stay one
-                tile from a half flush. Your winning tiles are a red dragon or
-                East.
+                You draw <strong>7 bamboo</strong>. Which discard puts your hand
+                closest to a win?
               </p>
               <div
                 class="hand"
                 style="margin-top: 24px"
-                aria-label="Your hand after drawing: bamboo 1 through 9, two red dragons, two Easts, and 5 characters"
+                aria-label="Your fourteen tiles: 2, 3, 4 bamboo; 4, 5, 6 dots; three 7 characters; two East winds; 6 bamboo; drawn 7 bamboo; and 1 of characters"
               >
-                <div class="tile-row" data-hand="b1,b2,b3"></div>
-                <div class="tile-row" data-hand="b4,b5,b6"></div>
-                <div class="tile-row" data-hand="b7,b8,b9"></div>
-                <div class="tile-row" data-hand="dr,dr,we,we"></div>
-                <div class="tile-row drawn" data-hand="c5"></div>
+                <div class="tile-row" data-hand="b2,b3,b4"></div>
+                <div class="tile-row" data-hand="d4,d5,d6"></div>
+                <div class="tile-row" data-hand="c7,c7,c7"></div>
+                <div class="tile-row" data-hand="we,we"></div>
+                <div class="tile-row" data-hand="b6"></div>
+                <div class="tile-row drawn" data-hand="b7"></div>
+                <div class="tile-row" data-hand="c1"></div>
               </div>
               <p class="note">
-                An opponent has two exposed character sets and just discarded
-                East. Clues, not certainty.
+                Outlined tile = your draw. Focus on hand-building; no opponent
+                safety clues are given.
               </p>
             </div>
             <div>
-              <div class="choices" role="group" aria-label="Choose a strategy">
+              <div
+                class="choices"
+                role="group"
+                aria-label="Choose a tile to discard"
+              >
                 <button
                   type="button"
                   class="choice"
-                  data-choice="push"
+                  data-discard="c1"
                   aria-pressed="false"
                 >
-                  A · Discard 5 characters</button
-                ><button
+                  A · 1 of characters
+                </button>
+                <button
                   type="button"
                   class="choice"
-                  data-choice="defend"
+                  data-discard="b6"
                   aria-pressed="false"
                 >
-                  B · Discard East</button
-                ><button
+                  B · 6 bamboo
+                </button>
+                <button
                   type="button"
                   class="choice"
-                  data-choice="aspire"
+                  data-discard="we"
                   aria-pressed="false"
                 >
-                  C · Chase a full flush
+                  C · East wind
                 </button>
               </div>
               <div
                 class="result"
-                id="scenario-result"
+                id="discard-result"
                 role="status"
                 aria-atomic="true"
               >
-                <h3>What would you choose?</h3>
+                <h3>Which tile has the least support?</h3>
                 <p>
-                  Take the chance, protect yourself, or hold out for more? Tap a
-                  move to see its cost and a life parallel.
+                  Keep tiles that work together. Tap a discard to see what it
+                  changes.
                 </p>
               </div>
+              <noscript
+                ><p class="note">
+                  Suggested discard: 1 of characters. Keep 6–7 bamboo; a 5 or 8
+                  bamboo then completes the hand.
+                </p></noscript
+              >
             </div>
           </div>
-          <p class="note">
-            A bigger reward can cost time. Caution can cost opportunity. Choose
-            for your resources, your priorities, and the tiles still available.
-          </p>
         </div>
       </section>
       <section
@@ -2316,6 +2327,89 @@
         </div>
       </section>
       <section
+        class="slide"
+        id="your-move"
+        data-slide
+        data-title="Keep the chance, or protect the downside?"
+        aria-labelledby="title-your-move"
+      >
+        <div class="slide-inner">
+          <div class="slide-heading">
+            <span class="kicker">Your move · Risk and reward</span>
+            <h2 id="title-your-move" tabindex="-1">
+              Keep the chance, or protect the downside?
+            </h2>
+          </div>
+          <div class="scenario">
+            <div class="card">
+              <span class="kicker">East round · Your seat is South</span>
+              <p>
+                You draw <strong>5 characters</strong>. Discard it to stay one
+                tile from a half flush. Your winning tiles are a red dragon or
+                East.
+              </p>
+              <div
+                class="hand"
+                style="margin-top: 24px"
+                aria-label="Your hand after drawing: bamboo 1 through 9, two red dragons, two Easts, and 5 characters"
+              >
+                <div class="tile-row" data-hand="b1,b2,b3"></div>
+                <div class="tile-row" data-hand="b4,b5,b6"></div>
+                <div class="tile-row" data-hand="b7,b8,b9"></div>
+                <div class="tile-row" data-hand="dr,dr,we,we"></div>
+                <div class="tile-row drawn" data-hand="c5"></div>
+              </div>
+              <p class="note">
+                An opponent has two exposed character sets and just discarded
+                East. Clues, not certainty.
+              </p>
+            </div>
+            <div>
+              <div class="choices" role="group" aria-label="Choose a strategy">
+                <button
+                  type="button"
+                  class="choice"
+                  data-choice="push"
+                  aria-pressed="false"
+                >
+                  A · Discard 5 characters</button
+                ><button
+                  type="button"
+                  class="choice"
+                  data-choice="defend"
+                  aria-pressed="false"
+                >
+                  B · Discard East</button
+                ><button
+                  type="button"
+                  class="choice"
+                  data-choice="aspire"
+                  aria-pressed="false"
+                >
+                  C · Chase a full flush
+                </button>
+              </div>
+              <div
+                class="result"
+                id="scenario-result"
+                role="status"
+                aria-atomic="true"
+              >
+                <h3>What would you choose?</h3>
+                <p>
+                  Take the chance, protect yourself, or hold out for more? Tap a
+                  move to see its cost and a life parallel.
+                </p>
+              </div>
+            </div>
+          </div>
+          <p class="note">
+            A bigger reward can cost time. Caution can cost opportunity. Choose
+            for your resources, your priorities, and the tiles still available.
+          </p>
+        </div>
+      </section>
+      <section
         class="slide final"
         id="takeaway"
         data-slide
@@ -2426,7 +2520,7 @@
             role="status"
             aria-live="polite"
             aria-atomic="true"
-            >1 / 17</span
+            >1 / 18</span
           ><span class="keyboard-tip">Use ← → to move</span>
         </div>
         <button type="button" class="button" id="next" aria-label="Next slide">
@@ -2435,7 +2529,7 @@
       </div>
       <progress
         id="slide-progress"
-        max="17"
+        max="18"
         value="1"
         aria-label="Slide progress"
       ></progress>
@@ -2613,7 +2707,6 @@
         });
         const aliases = {
           "how-to-play": "chicken-hand",
-          "discard-practice": "your-move",
           "game-title": "chicken-hand",
           "hero-title": "welcome",
           "slide-title": "welcome",
@@ -2732,6 +2825,32 @@
               seat === "East"
                 ? "<strong>East seat: 2 faan.</strong><br>1 for your seat + 1 for the round."
                 : `<strong>${seat} seat: 1 faan.</strong><br>East matches the round, but not your seat.`;
+          }),
+        );
+        const discardFeedback = {
+          c1: [
+            "Best fit for this hand.",
+            "Discard the isolated 1 of characters. Keep your three sets, East pair, and 6–7 bamboo. A 5 or 8 bamboo then completes the hand.",
+          ],
+          b6: [
+            "Keep the useful connection.",
+            "Discarding 6 bamboo breaks 6–7, which could become a sequence with 5 or 8. The isolated 1 of characters still needs help.",
+          ],
+          we: [
+            "Keep your pair for now.",
+            "Your East pair already fills the pair slot. Discarding one East breaks it, while the isolated 1 of characters stays.",
+          ],
+        };
+        document.querySelectorAll("[data-discard]").forEach((button) =>
+          button.addEventListener("click", () => {
+            document
+              .querySelectorAll("[data-discard]")
+              .forEach((other) =>
+                other.setAttribute("aria-pressed", String(other === button)),
+              );
+            const [title, body] = discardFeedback[button.dataset.discard];
+            document.getElementById("discard-result").innerHTML =
+              `<h3>${title}</h3><p>${body}</p>`;
           }),
         );
         const responses = {
